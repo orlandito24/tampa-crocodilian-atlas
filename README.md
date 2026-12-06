@@ -1,0 +1,111 @@
+# Crocodilian Sighting Atlas — Tampa Bay
+
+An evidence-based map of where American alligators — and the occasional American
+crocodile — have been reported around Tampa Bay, and where people have actually
+been attacked. Built to answer one question: **which waters should I stay out of?**
+
+![Tampa Bay crocodilian heat map](atlas-tampa-sightings.png)
+
+## What's in here
+
+| Path | What it is |
+|---|---|
+| `site/index.html` | Interactive map (heat layer, risk zones, attack markers, year filter) |
+| `atlas-tampa-sightings.png` | High-resolution static poster of the same data |
+| `data/observations.json` | 8,837 raw geotagged iNaturalist records, 2010–2026 |
+| `data/incidents.json` | 26 curated incidents (19 since 2021 + 7 earlier), fully sourced |
+| `data/incidents.csv` | Flat export of the incident table |
+| `data/analysis.json` | Aggregates: counts by year/month, top places, top 1 km cells |
+| `scripts/` | Reproducible pipeline: fetch → analyse → build → render |
+| `research/notes.md` | Full findings, incident-by-incident detail, sources, caveats |
+
+## Open the map
+
+```bash
+cd "Lizard Sightings/site"
+python3 -m http.server 8000
+# then visit http://localhost:8000
+```
+
+Opening `site/index.html` directly in a browser also works — no build step.
+The map needs an internet connection for basemap tiles; the heat and incidents
+are all local.
+
+## How the map is made
+
+**Sightings.** Pulled from the iNaturalist API (taxon *Alligator mississippiensis*
+and *Crocodylus acutus*), January 2010 – December 2026, inside
+26.95–28.55 °N, 82.95–81.95 °W (Sarasota/Englewood north to Hernando, Tampa Bay
+east to Plant City). Records are de-duplicated, and captive animals, obscured
+locations and fixes worse than 500 m are dropped, leaving **7,090 map points**.
+Density is a kernel-smoothed count, so a cluster means "many separate people
+reported an alligator here on many separate days" — not one photographer.
+
+**Attacks.** Cross-checked against FWC's official bite table
+(*Alligator Bites on People in Florida*, updated Feb 2026) and contemporaneous
+local reporting. Each incident in `data/incidents.json` carries its own sources.
+Coordinates are the published site, or the named water body when the exact spot
+was withheld.
+
+**Risk score (0–100).** 55 % sighting density (log of distinct observation days,
+so a busy boardwalk cannot dominate) + up to 45 % documented incidents
+(fatal 30, serious 11, minor 5). It is a *relative* ranking of places to be
+careful, not a probability of being bitten.
+
+## What the data says
+
+- **7,090** geotagged sightings in the mapped area since 2010; **5,395** of them
+  since 2021. Reports jump five-fold in 2018, tracking iNaturalist adoption rather than
+  any change in alligator numbers.
+- **19 documented attacks since 2021**, including **5 deaths** and 13 serious
+  injuries. 2022 alone produced six serious incidents around the bay.
+- **Three of the five deaths were in Pinellas County** (Largo ×2, Palm Harbor),
+  one in Sarasota (Englewood) and one in Polk (Tiger Creek).
+- The deadliest small area is the **Taylor Lake / McKay Creek canal system in
+  Largo**: a non-fatal bite in 2020, a fatal attack in May 2022, and the 13 ft 8 in
+  alligator that killed a woman in September 2023 — all within ~1.5 km.
+- **Lettuce Lake Park** is the densest sighting cluster in the dataset (1,917
+  records on 747 distinct days), but has no recorded attack — a reminder that
+  abundance and incidents are different things.
+- American crocodiles are present but **not established**: confirmed individuals
+  reach their Gulf-coast northern limit at **Lake Tarpon**. Exact crocodile
+  coordinates are withheld by iNaturalist because the species is federally
+  threatened; the map shows approximate localities only.
+
+### Places the record says to treat with real caution
+
+1. **Taylor Park / Taylor Lake, Largo** — fatal 2022, serious bite 2020
+2. **McKay Creek & Walsingham canal, Largo** — fatal 2023
+3. **Lettuce Lake Park / Hillsborough River, Tampa** — highest sighting density
+4. **Myakka River State Park** — dense population, diver attacked 2021
+5. **Boca Royale, Englewood** — fatal 2022 at a golf-course pond
+6. **Hillsborough River State Park / Sargeant Park** — canoe attack 2014
+7. **Lake Maggiore & Boyd Hill, St. Petersburg** — heavy shoreline overlap
+8. **Sawgrass Lake Park, St. Petersburg** — gators metres from the boardwalk
+9. **Edward Medard Park, Plant City** — airlifted bite 2023
+10. **Cliff Stephens Park, Clearwater** — 11-footer bit a disc golfer 2018
+
+## Practical rules (the short version)
+
+- Assume **every** pond, canal, ditch, retention basin and slow river in Florida
+  holds alligators. "It's just a subdivision pond" is how most attacks start.
+- Don't swim outside posted areas. Avoid swimming at **dawn, dusk and night** —
+  that is when alligators hunt, and most bites happen then.
+- Keep dogs leashed and **away from the waterline**; dogs look like prey and
+  owners get bitten defending them.
+- Never feed alligators — fed animals lose their fear of people and are the ones
+  that attack.
+- Report a problem animal: **FWC 866-392-4286** (866-FWC-GATOR).
+
+## Caveats
+
+- Sighting density measures **human reporting**, not animal density. Places with
+  boardwalks, photographers and birders look hotter.
+- This is not a legal or safety certification. It is a compilation of public
+  records, current to **December 2026**.
+- The 26 incidents are those that surfaced in FWC records and press coverage;
+  minor bites are under-reported.
+- Crocodile localities are approximate by design (species geoprivacy).
+
+Data: iNaturalist contributors (CC-licensed observations) · Florida Fish and
+Wildlife Conservation Commission · local press. Basemap © Esri / OpenStreetMap.

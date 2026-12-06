@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crocodilian Sighting Atlas — Tampa Bay</title>
+<meta name="description" content="Five years of alligator and crocodile sightings, mapped against documented attacks across Tampa Bay and west-central Florida.">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside id="panel">
+  <div class="panel-scroll">
+
+    <header class="hero">
+      <div class="eyebrow"><span class="pulse"></span>FIELD ATLAS · 2010 — 2026</div>
+      <h1>Crocodilian<br><em>Sighting Atlas</em></h1>
+      <p class="lede">Fifteen years of verified alligator and crocodile reports across Tampa Bay, mapped against every documented attack since 2021.</p>
+    </header>
+
+    <div class="stats" id="stats"></div>
+
+    <section class="block">
+      <div class="block-head"><h2>Timeline</h2><span id="yearNote" class="note">all years</span></div>
+      <div class="chips" id="yearChips" role="group" aria-label="Filter by year"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Layers</h2></div>
+      <div class="toggles">
+        <label class="switch"><input type="checkbox" checked data-layer="heat"><span class="track"></span><span class="label">Density heat</span></label>
+        <label class="switch"><input type="checkbox" checked data-layer="zones"><span class="track"></span><span class="label">Risk zones</span></label>
+        <label class="switch"><input type="checkbox" checked data-layer="incidents"><span class="track"></span><span class="label">Attacks</span></label>
+        <label class="switch"><input type="checkbox" checked data-layer="croc"><span class="track"></span><span class="label">Crocodiles</span></label>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Density</h2><span class="note">sightings / km²</span></div>
+      <div class="legend">
+        <div class="ramp"></div>
+        <div class="ramp-labels"><span>sparse</span><span>dense</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Risk zones</h2><span class="note">0–100 score</span></div>
+      <ol id="zoneList" class="zones"></ol>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Incident log</h2><span id="incCount" class="note"></span></div>
+      <ul id="incidentList" class="incidents"></ul>
+    </section>
+
+    <footer>
+      <p class="fine"><strong>Read this first.</strong> The heat layer shows where people have <em>reported</em> crocodilians — it is not a probability of attack. Attacks are rare and cluster around water where people swim, wade, fish or walk dogs. Use the two together.</p>
+      <p class="fine"><strong>Sources.</strong> iNaturalist research-grade observations (2021–2026, CC-licensed); FWC alligator bite records; FWC nuisance-alligator programme; local press for each incident. Full citations in <code>research/notes.md</code>.</p>
+      <p class="fine">Basemap © Esri, HERE, Garmin, © OpenStreetMap contributors. Crocodile localities are approximate — iNaturalist obscures coordinates for this threatened species. Built <span id="built"></span>.</p>
+    </footer>
+
+  </div>
+</aside>
+
+<main id="map" aria-label="Interactive map of crocodilian sightings"></main>
+
+<div class="mapui">
+  <div class="seg" role="group" aria-label="Base map">
+    <button data-base="dark" class="on">Dark</button>
+    <button data-base="sat">Satellite</button>
+  </div>
+  <button id="reset" class="ghost" title="Reset view">Reset view</button>
+</div>
+
+<div id="yearBadge" class="year-badge">2010 — 2026</div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet-heat.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

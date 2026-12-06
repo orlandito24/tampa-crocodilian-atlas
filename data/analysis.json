@@ -1,0 +1,1042 @@
+{
+ "generated": "2026-12-06",
+ "totals": {
+  "all": 8837,
+  "alligator": 8832,
+  "crocodile": 4,
+  "caiman": 1,
+  "obscured": 558,
+  "captive": 135
+ },
+ "by_year": {
+  "2010": 10,
+  "2011": 21,
+  "2012": 21,
+  "2013": 39,
+  "2014": 24,
+  "2015": 48,
+  "2016": 63,
+  "2017": 129,
+  "2018": 699,
+  "2019": 606,
+  "2020": 507,
+  "2021": 880,
+  "2022": 1009,
+  "2023": 1137,
+  "2024": 1038,
+  "2025": 1389,
+  "2026": 1212
+ },
+ "by_month": {
+  "1": 670,
+  "2": 890,
+  "3": 1281,
+  "4": 930,
+  "5": 689,
+  "6": 625,
+  "7": 350,
+  "8": 357,
+  "9": 533,
+  "10": 1091,
+  "11": 647,
+  "12": 769
+ },
+ "top_places": [
+  [
+   "Florida, US",
+   586
+  ],
+  [
+   "Sarasota County, FL, USA",
+   520
+  ],
+  [
+   "Lettuce Lake Park, Tampa, FL, US",
+   389
+  ],
+  [
+   "Hillsborough County, FL, USA",
+   370
+  ],
+  [
+   "E Fletcher Ave, Tampa, FL, US",
+   329
+  ],
+  [
+   "Hillsborough River, Tampa, FL, US",
+   142
+  ],
+  [
+   "Myakka River State Park, Sarasota, FL, US",
+   129
+  ],
+  [
+   "Sawgrass Lake Park, Saint Petersburg, FL, US",
+   99
+  ],
+  [
+   "Myakka River, Sarasota, FL, US",
+   99
+  ],
+  [
+   "Lakewood Estates, St. Petersburg, FL, USA",
+   98
+  ],
+  [
+   "TEMPLE TERR, FL 33637, USA",
+   97
+  ],
+  [
+   "Greater Thonotosassa, Tampa, FL, USA",
+   93
+  ],
+  [
+   "Lettuce Lake Park",
+   88
+  ],
+  [
+   "Sarasota, FL 34241, USA",
+   84
+  ],
+  [
+   "Boyd Hill Nature Preserve, Saint Petersburg, FL, US",
+   78
+  ],
+  [
+   "Pinellas County, FL, USA",
+   73
+  ],
+  [
+   "6920 E Fletcher Ave, Tampa, FL 33637, USA",
+   72
+  ],
+  [
+   "Lake Maggiore, Saint Petersburg, FL, US",
+   71
+  ],
+  [
+   "New Tampa, Tampa, FL, USA",
+   65
+  ],
+  [
+   "Largo, FL, USA",
+   64
+  ],
+  [
+   "East Lake, FL, USA",
+   59
+  ],
+  [
+   "Walsingham, Largo, FL, US",
+   58
+  ],
+  [
+   "St. Petersburg, FL 33702, USA",
+   57
+  ],
+  [
+   "Tampa, FL, US",
+   53
+  ],
+  [
+   "John Chesnut Sr. Park, Palm Harbor, FL, US",
+   52
+  ],
+  [
+   "Walsingham Reservoir, Largo, FL, US",
+   50
+  ],
+  [
+   "Sarasota, Florida, United States",
+   49
+  ],
+  [
+   "Country Club Way S, Saint Petersburg, FL, US",
+   49
+  ],
+  [
+   "Lettuce Lake Park Trail, Tampa, FL 33637, USA",
+   48
+  ],
+  [
+   "Sarasota County, US-FL, US",
+   47
+  ],
+  [
+   "Hillsborough County, US-FL, US",
+   45
+  ],
+  [
+   "Manatee County, FL, USA",
+   44
+  ],
+  [
+   "Lettuce Lake Conservation Park, Tampa, FL, US",
+   43
+  ],
+  [
+   "Lettuce Lake Park, 6920 E Fletcher Ave, Tampa, FL 33637, USA",
+   41
+  ],
+  [
+   "Myakka State Park Rd, Sarasota, FL, US",
+   39
+  ],
+  [
+   "Hillsborough River State Park, Thonotosassa, FL, US",
+   39
+  ],
+  [
+   "13208 State Rd 72, Sarasota, FL 34241, USA",
+   38
+  ],
+  [
+   "St. Petersburg, FL, USA",
+   38
+  ],
+  [
+   "East County Civic Group, FL, USA",
+   38
+  ],
+  [
+   "Hillsborough River, Thonotosassa, FL, US",
+   37
+  ],
+  [
+   "Myakka City, FL 34251, USA",
+   36
+  ],
+  [
+   "Polk County, FL, USA",
+   33
+  ],
+  [
+   "Tampa",
+   31
+  ],
+  [
+   "Palm Harbor, FL, US",
+   30
+  ],
+  [
+   "Clearwater, FL 33759, USA",
+   29
+  ],
+  [
+   "Pinellas County, US-FL, US",
+   27
+  ],
+  [
+   "Tampa Palms, Tampa, FL, USA",
+   26
+  ],
+  [
+   "Seminole, FL, USA",
+   26
+  ],
+  [
+   "1101 Country Club Way S, St. Petersburg, FL 33705, USA",
+   25
+  ],
+  [
+   "lettuce lake park",
+   25
+  ],
+  [
+   "Sarasota, FL, US",
+   25
+  ],
+  [
+   "Tampa, FL, USA",
+   24
+  ],
+  [
+   "Lake Myakka, Sarasota, FL, US",
+   24
+  ],
+  [
+   "Sarasota",
+   24
+  ],
+  [
+   "Sarasota, FL 34240, USA",
+   23
+  ],
+  [
+   "North Port, FL, USA",
+   23
+  ],
+  [
+   "7400 25th St N, St. Petersburg, FL 33702, USA",
+   22
+  ],
+  [
+   "Temple Terrace, FL, USA",
+   22
+  ],
+  [
+   "Largo, FL 33771, USA",
+   22
+  ],
+  [
+   "Celery Fields Regional Stormwater Facility, Sarasota, FL, US",
+   22
+  ]
+ ],
+ "top_cells": [
+  {
+   "lat": 28.075,
+   "lon": -82.375,
+   "count": 1807,
+   "score": 1166.7
+  },
+  {
+   "lat": 28.075,
+   "lon": -82.385,
+   "count": 22,
+   "score": 1027.0
+  },
+  {
+   "lat": 28.065,
+   "lon": -82.375,
+   "count": 24,
+   "score": 965.8
+  },
+  {
+   "lat": 28.075,
+   "lon": -82.365,
+   "count": 5,
+   "score": 930.0
+  },
+  {
+   "lat": 28.085,
+   "lon": -82.375,
+   "count": 4,
+   "score": 887.1
+  },
+  {
+   "lat": 28.065,
+   "lon": -82.385,
+   "count": 21,
+   "score": 852.5
+  },
+  {
+   "lat": 28.065,
+   "lon": -82.365,
+   "count": 9,
+   "score": 765.9
+  },
+  {
+   "lat": 28.085,
+   "lon": -82.365,
+   "count": 8,
+   "score": 712.3
+  },
+  {
+   "lat": 28.065,
+   "lon": -82.395,
+   "count": 3,
+   "score": 531.1
+  },
+  {
+   "lat": 28.075,
+   "lon": -82.355,
+   "count": 4,
+   "score": 525.6
+  },
+  {
+   "lat": 27.245,
+   "lon": -82.305,
+   "count": 434,
+   "score": 473.2
+  },
+  {
+   "lat": 28.055,
+   "lon": -82.385,
+   "count": 8,
+   "score": 448.5
+  },
+  {
+   "lat": 27.255,
+   "lon": -82.305,
+   "count": 6,
+   "score": 425.2
+  },
+  {
+   "lat": 28.085,
+   "lon": -82.355,
+   "count": 7,
+   "score": 412.3
+  },
+  {
+   "lat": 27.245,
+   "lon": -82.315,
+   "count": 69,
+   "score": 408.5
+  },
+  {
+   "lat": 27.245,
+   "lon": -82.295,
+   "count": 9,
+   "score": 400.4
+  },
+  {
+   "lat": 28.055,
+   "lon": -82.365,
+   "count": 3,
+   "score": 398.5
+  },
+  {
+   "lat": 27.255,
+   "lon": -82.295,
+   "count": 30,
+   "score": 395.8
+  },
+  {
+   "lat": 28.095,
+   "lon": -82.385,
+   "count": 3,
+   "score": 385.5
+  },
+  {
+   "lat": 27.235,
+   "lon": -82.305,
+   "count": 2,
+   "score": 360.2
+  },
+  {
+   "lat": 27.235,
+   "lon": -82.315,
+   "count": 42,
+   "score": 326.1
+  },
+  {
+   "lat": 27.725,
+   "lon": -82.655,
+   "count": 228,
+   "score": 305.9
+  },
+  {
+   "lat": 27.265,
+   "lon": -82.295,
+   "count": 81,
+   "score": 297.5
+  },
+  {
+   "lat": 28.075,
+   "lon": -82.405,
+   "count": 5,
+   "score": 292.5
+  },
+  {
+   "lat": 27.725,
+   "lon": -82.645,
+   "count": 104,
+   "score": 292.1
+  },
+  {
+   "lat": 27.735,
+   "lon": -82.655,
+   "count": 54,
+   "score": 291.1
+  },
+  {
+   "lat": 27.255,
+   "lon": -82.285,
+   "count": 7,
+   "score": 286.4
+  },
+  {
+   "lat": 28.055,
+   "lon": -82.395,
+   "count": 4,
+   "score": 282.8
+  },
+  {
+   "lat": 27.735,
+   "lon": -82.645,
+   "count": 20,
+   "score": 276.3
+  },
+  {
+   "lat": 27.245,
+   "lon": -82.285,
+   "count": 3,
+   "score": 258.2
+  },
+  {
+   "lat": 27.265,
+   "lon": -82.285,
+   "count": 123,
+   "score": 251.5
+  },
+  {
+   "lat": 28.065,
+   "lon": -82.405,
+   "count": 7,
+   "score": 241.5
+  },
+  {
+   "lat": 28.085,
+   "lon": -82.405,
+   "count": 6,
+   "score": 234.7
+  },
+  {
+   "lat": 27.725,
+   "lon": -82.665,
+   "count": 3,
+   "score": 229.6
+  },
+  {
+   "lat": 27.835,
+   "lon": -82.665,
+   "count": 176,
+   "score": 225.8
+  },
+  {
+   "lat": 27.845,
+   "lon": -82.665,
+   "count": 63,
+   "score": 225.2
+  },
+  {
+   "lat": 27.735,
+   "lon": -82.665,
+   "count": 16,
+   "score": 219.2
+  },
+  {
+   "lat": 27.835,
+   "lon": -82.675,
+   "count": 9,
+   "score": 219.0
+  },
+  {
+   "lat": 27.845,
+   "lon": -82.675,
+   "count": 86,
+   "score": 218.5
+  },
+  {
+   "lat": 27.725,
+   "lon": -82.635,
+   "count": 3,
+   "score": 195.9
+  },
+  {
+   "lat": 27.885,
+   "lon": -82.805,
+   "count": 118,
+   "score": 188.9
+  },
+  {
+   "lat": 28.085,
+   "lon": -82.345,
+   "count": 25,
+   "score": 186.7
+  },
+  {
+   "lat": 27.895,
+   "lon": -82.805,
+   "count": 6,
+   "score": 178.2
+  },
+  {
+   "lat": 27.275,
+   "lon": -82.295,
+   "count": 7,
+   "score": 175.0
+  },
+  {
+   "lat": 27.885,
+   "lon": -82.815,
+   "count": 5,
+   "score": 171.8
+  },
+  {
+   "lat": 27.275,
+   "lon": -82.285,
+   "count": 13,
+   "score": 171.3
+  },
+  {
+   "lat": 27.265,
+   "lon": -82.275,
+   "count": 3,
+   "score": 171.0
+  },
+  {
+   "lat": 27.875,
+   "lon": -82.805,
+   "count": 55,
+   "score": 156.0
+  },
+  {
+   "lat": 28.095,
+   "lon": -82.705,
+   "count": 64,
+   "score": 153.4
+  },
+  {
+   "lat": 28.105,
+   "lon": -82.375,
+   "count": 3,
+   "score": 147.8
+  },
+  {
+   "lat": 27.875,
+   "lon": -82.815,
+   "count": 20,
+   "score": 144.9
+  },
+  {
+   "lat": 27.905,
+   "lon": -82.805,
+   "count": 93,
+   "score": 141.9
+  },
+  {
+   "lat": 28.095,
+   "lon": -82.715,
+   "count": 75,
+   "score": 141.5
+  },
+  {
+   "lat": 27.275,
+   "lon": -82.305,
+   "count": 4,
+   "score": 139.7
+  },
+  {
+   "lat": 28.085,
+   "lon": -82.705,
+   "count": 51,
+   "score": 138.8
+  },
+  {
+   "lat": 27.245,
+   "lon": -82.275,
+   "count": 3,
+   "score": 137.0
+  },
+  {
+   "lat": 27.745,
+   "lon": -82.665,
+   "count": 3,
+   "score": 136.5
+  },
+  {
+   "lat": 27.275,
+   "lon": -82.275,
+   "count": 31,
+   "score": 134.8
+  },
+  {
+   "lat": 28.095,
+   "lon": -82.405,
+   "count": 17,
+   "score": 133.1
+  },
+  {
+   "lat": 27.225,
+   "lon": -82.325,
+   "count": 4,
+   "score": 128.8
+  },
+  {
+   "lat": 27.905,
+   "lon": -82.785,
+   "count": 3,
+   "score": 128.5
+  },
+  {
+   "lat": 27.905,
+   "lon": -82.775,
+   "count": 15,
+   "score": 114.0
+  },
+  {
+   "lat": 27.915,
+   "lon": -82.775,
+   "count": 88,
+   "score": 111.8
+  },
+  {
+   "lat": 27.325,
+   "lon": -82.435,
+   "count": 102,
+   "score": 111.5
+  },
+  {
+   "lat": 28.075,
+   "lon": -82.415,
+   "count": 3,
+   "score": 109.5
+  },
+  {
+   "lat": 28.105,
+   "lon": -82.395,
+   "count": 7,
+   "score": 101.3
+  },
+  {
+   "lat": 28.145,
+   "lon": -82.235,
+   "count": 58,
+   "score": 99.2
+  },
+  {
+   "lat": 27.265,
+   "lon": -82.265,
+   "count": 7,
+   "score": 97.4
+  },
+  {
+   "lat": 28.085,
+   "lon": -82.415,
+   "count": 15,
+   "score": 96.4
+  },
+  {
+   "lat": 27.315,
+   "lon": -82.435,
+   "count": 19,
+   "score": 93.3
+  },
+  {
+   "lat": 28.155,
+   "lon": -82.235,
+   "count": 20,
+   "score": 91.8
+  },
+  {
+   "lat": 27.275,
+   "lon": -82.265,
+   "count": 11,
+   "score": 91.3
+  },
+  {
+   "lat": 28.145,
+   "lon": -82.225,
+   "count": 19,
+   "score": 90.6
+  },
+  {
+   "lat": 27.905,
+   "lon": -82.765,
+   "count": 5,
+   "score": 88.9
+  },
+  {
+   "lat": 28.095,
+   "lon": -82.315,
+   "count": 69,
+   "score": 88.2
+  },
+  {
+   "lat": 28.065,
+   "lon": -82.415,
+   "count": 7,
+   "score": 88.2
+  },
+  {
+   "lat": 28.085,
+   "lon": -82.335,
+   "count": 7,
+   "score": 87.4
+  },
+  {
+   "lat": 27.335,
+   "lon": -82.435,
+   "count": 12,
+   "score": 86.8
+  },
+  {
+   "lat": 28.105,
+   "lon": -82.695,
+   "count": 4,
+   "score": 86.2
+  },
+  {
+   "lat": 28.095,
+   "lon": -82.305,
+   "count": 11,
+   "score": 84.6
+  },
+  {
+   "lat": 28.155,
+   "lon": -82.225,
+   "count": 42,
+   "score": 84.4
+  },
+  {
+   "lat": 27.895,
+   "lon": -82.775,
+   "count": 10,
+   "score": 84.1
+  },
+  {
+   "lat": 28.145,
+   "lon": -82.245,
+   "count": 13,
+   "score": 78.1
+  },
+  {
+   "lat": 27.285,
+   "lon": -82.295,
+   "count": 2,
+   "score": 78.1
+  },
+  {
+   "lat": 28.105,
+   "lon": -82.315,
+   "count": 4,
+   "score": 76.4
+  },
+  {
+   "lat": 27.335,
+   "lon": -82.445,
+   "count": 4,
+   "score": 74.9
+  },
+  {
+   "lat": 27.925,
+   "lon": -82.775,
+   "count": 5,
+   "score": 74.1
+  },
+  {
+   "lat": 27.845,
+   "lon": -82.695,
+   "count": 3,
+   "score": 71.8
+  },
+  {
+   "lat": 28.085,
+   "lon": -82.315,
+   "count": 10,
+   "score": 69.3
+  },
+  {
+   "lat": 28.135,
+   "lon": -82.735,
+   "count": 58,
+   "score": 64.2
+  },
+  {
+   "lat": 27.975,
+   "lon": -82.715,
+   "count": 46,
+   "score": 62.6
+  },
+  {
+   "lat": 28.125,
+   "lon": -82.735,
+   "count": 8,
+   "score": 61.1
+  },
+  {
+   "lat": 28.085,
+   "lon": -82.295,
+   "count": 6,
+   "score": 58.4
+  },
+  {
+   "lat": 27.275,
+   "lon": -82.255,
+   "count": 4,
+   "score": 57.7
+  },
+  {
+   "lat": 27.235,
+   "lon": -82.265,
+   "count": 13,
+   "score": 56.3
+  },
+  {
+   "lat": 27.045,
+   "lon": -82.395,
+   "count": 11,
+   "score": 55.5
+  },
+  {
+   "lat": 27.975,
+   "lon": -82.725,
+   "count": 17,
+   "score": 55.1
+  },
+  {
+   "lat": 27.285,
+   "lon": -82.255,
+   "count": 17,
+   "score": 54.9
+  },
+  {
+   "lat": 28.115,
+   "lon": -82.385,
+   "count": 15,
+   "score": 53.8
+  },
+  {
+   "lat": 27.925,
+   "lon": -82.165,
+   "count": 20,
+   "score": 53.1
+  },
+  {
+   "lat": 27.715,
+   "lon": -82.685,
+   "count": 28,
+   "score": 53.0
+  },
+  {
+   "lat": 28.135,
+   "lon": -82.725,
+   "count": 3,
+   "score": 52.5
+  },
+  {
+   "lat": 28.135,
+   "lon": -82.655,
+   "count": 58,
+   "score": 52.0
+  },
+  {
+   "lat": 27.045,
+   "lon": -82.405,
+   "count": 36,
+   "score": 51.9
+  },
+  {
+   "lat": 27.215,
+   "lon": -82.335,
+   "count": 45,
+   "score": 51.4
+  },
+  {
+   "lat": 27.225,
+   "lon": -82.265,
+   "count": 30,
+   "score": 49.0
+  },
+  {
+   "lat": 27.925,
+   "lon": -82.155,
+   "count": 32,
+   "score": 48.9
+  },
+  {
+   "lat": 28.035,
+   "lon": -82.385,
+   "count": 7,
+   "score": 48.6
+  },
+  {
+   "lat": 27.055,
+   "lon": -82.405,
+   "count": 4,
+   "score": 48.4
+  },
+  {
+   "lat": 27.045,
+   "lon": -82.325,
+   "count": 10,
+   "score": 47.6
+  },
+  {
+   "lat": 28.115,
+   "lon": -82.315,
+   "count": 3,
+   "score": 46.8
+  },
+  {
+   "lat": 27.045,
+   "lon": -82.335,
+   "count": 11,
+   "score": 45.3
+  },
+  {
+   "lat": 27.235,
+   "lon": -82.345,
+   "count": 9,
+   "score": 45.2
+  },
+  {
+   "lat": 27.845,
+   "lon": -82.775,
+   "count": 30,
+   "score": 44.9
+  },
+  {
+   "lat": 28.085,
+   "lon": -82.285,
+   "count": 35,
+   "score": 44.8
+  },
+  {
+   "lat": 28.115,
+   "lon": -82.395,
+   "count": 6,
+   "score": 44.5
+  },
+  {
+   "lat": 28.115,
+   "lon": -82.365,
+   "count": 3,
+   "score": 44.2
+  },
+  {
+   "lat": 28.075,
+   "lon": -82.685,
+   "count": 4,
+   "score": 43.6
+  },
+  {
+   "lat": 27.035,
+   "lon": -82.395,
+   "count": 7,
+   "score": 43.3
+  },
+  {
+   "lat": 27.835,
+   "lon": -82.775,
+   "count": 15,
+   "score": 41.7
+  }
+ ],
+ "crocodiles": [
+  {
+   "date": "2022-12-16",
+   "lat": 27.391685,
+   "lon": -82.466725,
+   "place": "Florida, US",
+   "url": "https://www.inaturalist.org/observations/144508043",
+   "accuracy_m": 35
+  },
+  {
+   "date": "2023-12-21",
+   "lat": 28.124237,
+   "lon": -82.789467,
+   "place": "Florida, US",
+   "url": "https://www.inaturalist.org/observations/194513804",
+   "accuracy_m": 8
+  },
+  {
+   "date": "2024-04-19",
+   "lat": 28.166649,
+   "lon": -82.734393,
+   "place": "Florida, US",
+   "url": "https://www.inaturalist.org/observations/208100805",
+   "accuracy_m": 3
+  },
+  {
+   "date": "2024-11-18",
+   "lat": 27.298427,
+   "lon": -82.536152,
+   "place": "Florida, US",
+   "url": "https://www.inaturalist.org/observations/252173224",
+   "accuracy_m": 66
+  }
+ ]
+}

@@ -1,0 +1,663 @@
+{
+ "note": "Curated human-crocodilian incidents, Tampa Bay region, Jan 2021 - Dec 2026. Coordinates are the incident site where published, otherwise the named water body / community centroid (flagged approx:true). Severity follows FWC definitions: fatal, major (medical care beyond first aid), minor.",
+ "incidents": [
+  {
+   "id": "heim-2021",
+   "date": "2021-05-30",
+   "name": "Jeffrey Heim",
+   "age": 25,
+   "sex": "M",
+   "severity": "major",
+   "activity": "Free-diving for fossil shark teeth",
+   "location": "Myakka River at Snook Haven, Venice",
+   "county": "Sarasota",
+   "lat": 27.1008,
+   "lon": -82.3334,
+   "approx": true,
+   "gator": "~9 ft (female suspected)",
+   "summary": "Bitten on the head and hand in dark river water; skull fracture and 34 staples. A 6'4\" female was later removed nearby.",
+   "sources": [
+    {
+     "title": "FOX 13 Tampa Bay",
+     "url": "https://www.fox13news.com/news/man-diving-for-prehistoric-shark-teeth-bitten-by-alligator-in-myakka-river"
+    },
+    {
+     "title": "Sarasota Herald-Tribune",
+     "url": "https://www.heraldtribune.com/story/news/local/2021/06/09/tampa-man-recovering-after-alligator-attack-myakka-river-sarasota-dive-shark-teeth/7522869002/"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "palmharbor-2021",
+   "date": "2021-06-08",
+   "name": "43-year-old woman",
+   "age": 43,
+   "sex": "F",
+   "severity": "major",
+   "activity": "Walking dog on leash beside a small lake",
+   "location": "Palm Harbor (small lake)",
+   "county": "Pinellas",
+   "lat": 28.0857,
+   "lon": -82.7569,
+   "approx": true,
+   "gator": "removed by trapper",
+   "summary": "Bitten while walking her leashed dog near a small lake; trapper removed the gator the same night.",
+   "sources": [
+    {
+     "title": "FOX 13 Tampa Bay",
+     "url": "https://www.fox13news.com/news/after-two-attacks-experts-advise-steering-clear-of-gators-during-mating-season"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "mcguiness-2022",
+   "date": "2022-05-31",
+   "name": "Sean McGuiness",
+   "age": 49,
+   "sex": "M",
+   "severity": "fatal",
+   "activity": "Retrieving disc-golf discs from the lake at night",
+   "location": "John S. Taylor Park, Largo",
+   "county": "Pinellas",
+   "lat": 27.9017,
+   "lon": -82.8062,
+   "approx": false,
+   "gator": "two males, 8-10 ft",
+   "summary": "Found dead on the shoreline of Taylor Lake. Two male alligators were removed. The same lake produced a non-fatal bite in 2020.",
+   "sources": [
+    {
+     "title": "FWC bite records",
+     "url": "https://myfwc.com/media/zq0frjq0/alligator-bites.pdf"
+    },
+    {
+     "title": "WPTV",
+     "url": "https://www.wptv.com/news/state/fatal-florida-alligator-attacks"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "schott-2022",
+   "date": "2022-06-07",
+   "name": "Raymond Schott",
+   "age": 49,
+   "sex": "M",
+   "severity": "major",
+   "activity": "Walking outside a motel at 12:35 a.m.",
+   "location": "Warm Mineral Springs Motel, North Port",
+   "county": "Sarasota",
+   "lat": 27.0475,
+   "lon": -82.2623,
+   "approx": false,
+   "gator": "7 ft 1 in",
+   "summary": "Mistook the alligator for a dog on a long leash and did not move aside; it tore a chunk of muscle from his leg. Five days in hospital, 30 staples.",
+   "sources": [
+    {
+     "title": "Sarasota Herald-Tribune",
+     "url": "https://www.heraldtribune.com/story/news/environment/2022/06/07/alligator-bit-north-port-man-he-thought-dog-long-leash/10000079002/"
+    },
+    {
+     "title": "WFLA",
+     "url": "https://www.wfla.com/news/i-feel-very-lucky-to-have-my-leg-man-bitten-by-gator-at-north-port-motel-details-attack/"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "wiegand-2022",
+   "date": "2022-07-14",
+   "name": "Rose Marie Wiegand",
+   "age": 80,
+   "sex": "F",
+   "severity": "fatal",
+   "activity": "Gardening at the pond edge",
+   "location": "Boca Royale Golf & Country Club, Englewood",
+   "county": "Sarasota",
+   "lat": 26.9934,
+   "lon": -82.3703,
+   "approx": false,
+   "gator": "8'11\" and 7'7\"",
+   "summary": "Fell into a golf-course pond while pulling weeds and was pulled under by two alligators; both were removed.",
+   "sources": [
+    {
+     "title": "FWC bite records",
+     "url": "https://myfwc.com/media/zq0frjq0/alligator-bites.pdf"
+    },
+    {
+     "title": "WPTV",
+     "url": "https://www.wptv.com/news/state/fatal-florida-alligator-attacks"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "merda-2022",
+   "date": "2022-07-17",
+   "name": "Eric Merda",
+   "age": 43,
+   "sex": "M",
+   "severity": "major",
+   "activity": "Swimming across Lake Manatee after getting lost",
+   "location": "Lake Manatee Fish Camp, Myakka City",
+   "county": "Manatee",
+   "lat": 27.4747,
+   "lon": -82.2089,
+   "approx": true,
+   "gator": "large adult",
+   "summary": "Attacked mid-lake, dragged under three times; right arm amputated at the shoulder. Survived three days lost in swamp before reaching help.",
+   "sources": [
+    {
+     "title": "FOX 13 Tampa Bay",
+     "url": "https://www.fox13news.com/news/its-do-or-die-man-loses-arm-after-surviving-alligator-attack-at-lake-manatee"
+    },
+    {
+     "title": "WTSP",
+     "url": "https://www.wtsp.com/article/news/local/manateecounty/florida-man-lost-arm-gator-bite/67-a32accc2-81d3-4d6b-bc18-9f40477530ef"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "laverde-2022",
+   "date": "2022-08-03",
+   "name": "Juan Carlos La Verde",
+   "age": 34,
+   "sex": "M",
+   "severity": "major",
+   "activity": "Swimming along the north shoreline",
+   "location": "Lake Thonotosassa",
+   "county": "Hillsborough",
+   "lat": 28.0608,
+   "lon": -82.2791,
+   "approx": false,
+   "gator": "not recovered at time of report",
+   "summary": "Bitten in the face while swimming; airlifted to Tampa General in critical condition.",
+   "sources": [
+    {
+     "title": "FOX 13 Tampa Bay",
+     "url": "https://www.fox13news.com/news/man-rushed-to-hospital-after-being-bitten-by-gator-on-lake-thonotosassa-officials-say"
+    },
+    {
+     "title": "WTSP",
+     "url": "https://www.wtsp.com/article/news/local/hillsboroughcounty/man-bit-alligator-lake-thonotosassa/67-f4305d39-e4ad-42eb-b2b6-b92a3166f001"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "marder-2022",
+   "date": "2022-09-03",
+   "name": "Kathleen Marder",
+   "age": 77,
+   "sex": "F",
+   "severity": "major",
+   "activity": "Evening walk on sidewalk beside retention pond",
+   "location": "Del Webb, Lakewood Ranch (Bradenton)",
+   "county": "Manatee",
+   "lat": 27.4126,
+   "lon": -82.3612,
+   "approx": false,
+   "gator": "7 ft 10 in",
+   "summary": "Charged from the pond/brush, knocked her down and bit her hand and body; a neighbour scared it off. Severe traumatic injuries, flown to Tampa General. The gator was lured with a marshmallow, suggesting it had been fed.",
+   "sources": [
+    {
+     "title": "Bradenton Herald",
+     "url": "https://www.bradenton.com/news/local/article265390156.html"
+    },
+    {
+     "title": "Sarasota Herald-Tribune",
+     "url": "https://www.heraldtribune.com/story/news/local/lakewood-ranch/2022/09/06/lakewood-ranch-alligator-bit-woman-in-manatee-county-retirement-community/7999739001/"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "medard-2023",
+   "date": "2023-02-27",
+   "name": "Adult victim (unidentified)",
+   "age": null,
+   "sex": null,
+   "severity": "major",
+   "activity": "At park lake/boardwalk",
+   "location": "Edward Medard Conservation Park, Plant City",
+   "county": "Hillsborough",
+   "lat": 27.925,
+   "lon": -82.1601,
+   "approx": false,
+   "gator": "not stated",
+   "summary": "Airlifted from the park after an apparent alligator bite around 11 a.m.",
+   "sources": [
+    {
+     "title": "FOX 13 Tampa Bay",
+     "url": "https://www.fox13news.com/news/gator-attack-victim-airlifted-to-hospital-from-medard-park-after-apparent-alligator-bite"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "peckham-2023",
+   "date": "2023-09-22",
+   "name": "Sabrina Peckham",
+   "age": 41,
+   "sex": "F",
+   "severity": "fatal",
+   "activity": "Living in a camp on the creek bank",
+   "location": "McKay Creek, Largo (134th Ave N / 121st St N)",
+   "county": "Pinellas",
+   "lat": 27.8927,
+   "lon": -82.8071,
+   "approx": false,
+   "gator": "13 ft 8.5 in male",
+   "summary": "Witness saw the gator with her body in its jaws. Cause of death: blunt trauma and sharp-force injuries. Second-largest nuisance gator in Pinellas history; canal connects Ridgecrest and Taylor lakes.",
+   "sources": [
+    {
+     "title": "Bay News 9",
+     "url": "https://baynews9.com/fl/tampa/news/2024/03/14/sabrina-peckham-alligator-death-"
+    },
+    {
+     "title": "NPR",
+     "url": "https://www.npr.org/2023/09/23/1201366707/florida-alligator-dead-body-human"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "thompson-2024",
+   "date": "2024-07-04",
+   "name": "Rach\u00e9l Thompson",
+   "age": 47,
+   "sex": "F",
+   "severity": "major",
+   "activity": "Swimming off her backyard dock at 7 a.m.",
+   "location": "Hillsborough River, Temple Terrace",
+   "county": "Hillsborough",
+   "lat": 28.0347,
+   "lon": -82.3712,
+   "approx": true,
+   "gator": "10 ft 8 in, 400+ lb",
+   "summary": "Bitten on the leg in shallow water by her dock; pried the jaws open and escaped. Fibula fracture and deep wound; trapper removed and euthanised the gator.",
+   "sources": [
+    {
+     "title": "WFLA",
+     "url": "https://www.wfla.com/news/hillsborough-county/i-was-hunted-temple-terrace-woman-survives-alligator-attack/"
+    },
+    {
+     "title": "CBS Miami",
+     "url": "https://www.cbsnews.com/miami/news/florida-woman-survived-attack-by-a-nearly-11-foot-gator/"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "salvador-2025",
+   "date": "2025-03-03",
+   "name": "Christiane Salvador",
+   "age": 64,
+   "sex": "F",
+   "severity": "major",
+   "activity": "Guided kayak group on Tiger Creek",
+   "location": "Tiger Creek between Tiger Lake and Lake Kissimmee",
+   "county": "Polk",
+   "lat": 27.87,
+   "lon": -81.405,
+   "approx": true,
+   "gator": "8 ft female",
+   "summary": "Kayak flipped when a female gator bumped it; her elbow was held in the jaws. A second kayaker (David Morse) was pulled under and escaped by gouging the gator's eyes. Multiple reconstructive surgeries.",
+   "sources": [
+    {
+     "title": "WESH / Live 5",
+     "url": "https://www.live5news.com/2025/06/23/woman-nearly-loses-arm-alligator-attack-while-kayaking-with-husband-vacation/"
+    },
+    {
+     "title": "FOX 13 Tampa Bay",
+     "url": "https://www.fox13news.com/news/alligator-attack-gator-bites-woman-snatches-life-vest-911-caller-pleads-help-polk-county"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "diekema-2025",
+   "date": "2025-05-06",
+   "name": "Cynthia Diekema",
+   "age": 61,
+   "sex": "F",
+   "severity": "fatal",
+   "activity": "Canoeing with husband in ~2.5 ft of water",
+   "location": "Tiger Creek, near Lake Kissimmee (Lake Wales)",
+   "county": "Polk",
+   "lat": 27.88,
+   "lon": -81.395,
+   "approx": true,
+   "gator": "11 ft 4 in male",
+   "summary": "Canoe passed over a large gator, which thrashed and capsized it. She was bitten and pulled under; body recovered. Two large gators removed that evening.",
+   "sources": [
+    {
+     "title": "FWC bite records",
+     "url": "https://myfwc.com/media/zq0frjq0/alligator-bites.pdf"
+    },
+    {
+     "title": "Wikipedia (citing FWC/news)",
+     "url": "https://en.wikipedia.org/wiki/List_of_fatal_alligator_attacks_in_the_United_States"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "wright-2025",
+   "date": "2025-09-06",
+   "name": "Danie Wright",
+   "age": null,
+   "sex": "F",
+   "severity": "major",
+   "activity": "Walking puppy along a backyard creek",
+   "location": "Land O' Lakes (creek behind home)",
+   "county": "Pasco",
+   "lat": 28.2145,
+   "lon": -82.4456,
+   "approx": true,
+   "gator": "5 ft",
+   "summary": "Gator seized her 4-month-old puppy by the collar and dragged it toward the water. She punched it in the eye until it released; her arm was bitten. Puppy survived; gator removed.",
+   "sources": [
+    {
+     "title": "CBS Miami / WTSP",
+     "url": "https://www.cbsnews.com/miami/news/florida-woman-fights-punches-alligator-to-save-dog-in-land-o-lakes-near-tampa/"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "herndon-2025",
+   "date": "2025-10-28",
+   "name": "Deborah Herndon",
+   "age": 73,
+   "sex": "F",
+   "severity": "fatal",
+   "activity": "Found deceased at residential pond",
+   "location": "Palm Harbor residential pond",
+   "county": "Pinellas",
+   "lat": 28.0857,
+   "lon": -82.7569,
+   "approx": true,
+   "gator": "6 ft 8 in",
+   "summary": "Found dead at a neighbourhood retention pond; death ruled an alligator attack. Notably a relatively small gator.",
+   "sources": [
+    {
+     "title": "FWC bite records",
+     "url": "https://myfwc.com/media/zq0frjq0/alligator-bites.pdf"
+    },
+    {
+     "title": "FOX 35",
+     "url": "https://www.fox35orlando.com/news/history-deadly-alligator-bites-florida-fwc-data"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "inverness-2026",
+   "date": "2026-05-23",
+   "name": "Adult woman (unidentified)",
+   "age": null,
+   "sex": "F",
+   "severity": "major",
+   "activity": "Swimming at park",
+   "location": "Wallace Brooks Park, Inverness",
+   "county": "Citrus",
+   "lat": 28.8396,
+   "lon": -82.3287,
+   "approx": false,
+   "gator": "trapper dispatched",
+   "summary": "Bitten on the leg while swimming at the park around 6:15 p.m.; taken for medical care.",
+   "sources": [
+    {
+     "title": "Tampa Bay 28",
+     "url": "https://www.tampabay28.com/news/region-citrus-hernando/woman-bitten-in-leg-by-alligator-at-park-in-inverness-fwc"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "weekiwachee-2026",
+   "date": "2026-09-07",
+   "name": "Juvenile (unidentified)",
+   "age": null,
+   "sex": null,
+   "severity": "major",
+   "activity": "Swimming in a no-swim preserve",
+   "location": "Weeki Wachee Preserve, Spring Hill",
+   "county": "Hernando",
+   "lat": 28.4895,
+   "lon": -82.6443,
+   "approx": true,
+   "gator": "9-12 ft",
+   "summary": "Bitten on arm and leg while stranded on a sandbar; rescued by airboat. Signs prohibit swimming in the preserve.",
+   "sources": [
+    {
+     "title": "FOX 13 Tampa Bay",
+     "url": "https://www.fox13news.com/news/alligator-attacks-child-weeki-wachee-preserve-hcso"
+    },
+    {
+     "title": "WTSP",
+     "url": "https://www.wtsp.com/article/news/local/hernandocounty/child-bitten-alligator-swimming-weeki-wachee-hernando-county/67-d3f936ec-d91c-416c-9b58-87b0a00232f8"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "spencer-2025",
+   "date": "2025-04-03",
+   "name": "Kim Spencer",
+   "age": null,
+   "sex": "F",
+   "severity": "minor",
+   "activity": "Walking dog beside lake at home",
+   "location": "Tampa (location withheld)",
+   "county": "Hillsborough",
+   "lat": 27.95,
+   "lon": -82.4572,
+   "approx": true,
+   "gator": "6 ft 6 in",
+   "summary": "A gator seized her dog's head; she jumped on it and pried the jaws open. Both she and the dog needed stitches.",
+   "sources": [
+    {
+     "title": "FOX 13 Tampa Bay",
+     "url": "https://www.fox13news.com/news/florida-woman-saves-dog-from-gators-jaw-prying-its-jaw-open"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "rainbowriver-2026",
+   "date": "2026-06-20",
+   "name": "19-year-old snorkeler",
+   "age": 19,
+   "sex": null,
+   "severity": "major",
+   "activity": "Snorkeling",
+   "location": "Rainbow River, Dunnellon",
+   "county": "Marion",
+   "lat": 29.0869,
+   "lon": -82.4297,
+   "approx": true,
+   "gator": "8 ft 3 in",
+   "summary": "Bitten while snorkeling in the spring-fed river; outside the mapped area, included as regional context.",
+   "sources": [
+    {
+     "title": "WTSP",
+     "url": "https://www.wtsp.com/article/news/local/hernandocounty/child-bitten-alligator-swimming-weeki-wachee-hernando-county/67-d3f936ec-d91c-416c-9b58-87b0a00232f8"
+    }
+   ],
+   "era": "recent"
+  },
+  {
+   "id": "gillette-2018",
+   "date": "2018-08-22",
+   "name": "Felicitie Gillette",
+   "age": 24,
+   "sex": "F",
+   "severity": "major",
+   "activity": "Bathing in the lake at 1 a.m.",
+   "location": "Lake Hernando, Tsala Apopka chain (Inverness)",
+   "county": "Citrus",
+   "lat": 28.9218,
+   "lon": -82.3637,
+   "approx": false,
+   "gator": "5-6 ft; two removed (6'8\" and 7'8\")",
+   "era": "older",
+   "summary": "Homeless woman bathing at night was grabbed by the arm and pulled under; she fought free. Two alligators removed from the lake afterwards.",
+   "sources": [
+    {
+     "title": "NBC 6 South Florida",
+     "url": "https://www.nbcmiami.com/news/local/woman-calls-911-after-being-attacked-by-gator-in-florida-park/152727/"
+    },
+    {
+     "title": "AP News",
+     "url": "https://apnews.com/general-news-d3ef24685cdf470fbec45ac0c768a6cd"
+    }
+   ]
+  },
+  {
+   "id": "peel-2018",
+   "date": "2018-09-10",
+   "name": "Richard Peel",
+   "age": 35,
+   "sex": "M",
+   "severity": "major",
+   "activity": "Wading to retrieve a disc-golf disc",
+   "location": "Cliff Stephens Park, Clearwater",
+   "county": "Pinellas",
+   "lat": 27.974,
+   "lon": -82.7226,
+   "approx": false,
+   "gator": "11 ft",
+   "era": "older",
+   "summary": "Bitten on the leg in a park pond while retrieving a disc; the 11-foot gator was removed by a state trapper.",
+   "sources": [
+    {
+     "title": "WTSP",
+     "url": "https://www.wtsp.com/article/news/local/pinellascounty/10-foot-alligator-bites-man-who-was-playing-disc-golf-in-clearwater/67-592752482"
+    }
+   ]
+  },
+  {
+   "id": "reese-2014",
+   "date": "2014-08-07",
+   "name": "Andrea Reese",
+   "age": 20,
+   "sex": "F",
+   "severity": "major",
+   "activity": "Canoeing the Hillsborough River",
+   "location": "John B. Sargeant Sr. Park, Thonotosassa",
+   "county": "Hillsborough",
+   "lat": 28.138,
+   "lon": -82.247,
+   "approx": true,
+   "gator": "6 ft",
+   "era": "older",
+   "summary": "A 6-foot alligator jumped into the canoe about 45 minutes downstream and bit her thigh and calf; she was treated and released.",
+   "sources": [
+    {
+     "title": "WTSP",
+     "url": "https://www.wtsp.com/article/news/local/woman-attacked-by-alligator-in-hillsborough/67-300277306"
+    },
+    {
+     "title": "First Coast News",
+     "url": "https://www.firstcoastnews.com/article/news/woman-attacked-by-alligator-while-canoeing-near-tampa/77-271042272"
+    }
+   ]
+  },
+  {
+   "id": "spitzer-2020",
+   "date": "2020-06-15",
+   "name": "Travis Spitzer",
+   "age": 40,
+   "sex": "M",
+   "severity": "major",
+   "activity": "Retrieving discs from Taylor Lake at 5 a.m.",
+   "location": "John S. Taylor Park, Largo",
+   "county": "Pinellas",
+   "lat": 27.9017,
+   "lon": -82.8062,
+   "approx": false,
+   "gator": "large adult",
+   "era": "older",
+   "summary": "Bitten on the face and hands while waist-deep in the lake before dawn; he pried himself free. The same park produced a fatal attack two years later.",
+   "sources": [
+    {
+     "title": "WFLA",
+     "url": "https://www.wfla.com/news/pinellas-county/man-bit-in-face-by-alligator-while-playing-disc-golf-in-largo/"
+    }
+   ]
+  },
+  {
+   "id": "cooper-2006",
+   "date": "2006-05-13",
+   "name": "Judy Cooper",
+   "age": 42,
+   "sex": "F",
+   "severity": "fatal",
+   "activity": "Found at a canal bank",
+   "location": "East Lake Woodlands, Oldsmar",
+   "county": "Pinellas",
+   "lat": 28.0535,
+   "lon": -82.6996,
+   "approx": true,
+   "gator": "8 ft 5 in female",
+   "era": "older",
+   "summary": "Found deceased in a subdivision canal; her death was determined to be caused by an alligator.",
+   "sources": [
+    {
+     "title": "FWC bite records",
+     "url": "https://myfwc.com/media/zq0frjq0/alligator-bites.pdf"
+    }
+   ]
+  },
+  {
+   "id": "wetmore-2001",
+   "date": "2001-05-04",
+   "name": "Samuel Wetmore",
+   "age": 70,
+   "sex": "M",
+   "severity": "fatal",
+   "activity": "Found at a pond near his home",
+   "location": "Venice",
+   "county": "Sarasota",
+   "lat": 27.1,
+   "lon": -82.44,
+   "approx": true,
+   "gator": "8 ft 4 in female",
+   "era": "older",
+   "summary": "Found deceased at an unnamed residential pond; cause of death determined to be an alligator attack.",
+   "sources": [
+    {
+     "title": "FWC bite records",
+     "url": "https://myfwc.com/media/zq0frjq0/alligator-bites.pdf"
+    }
+   ]
+  },
+  {
+   "id": "holmes-1973",
+   "date": "1973-08-16",
+   "name": "Sharon Holmes",
+   "age": 16,
+   "sex": "F",
+   "severity": "fatal",
+   "activity": "Swimming in the lake",
+   "location": "Oscar Scherer State Park, Osprey",
+   "county": "Sarasota",
+   "lat": 27.1842,
+   "lon": -82.4574,
+   "approx": false,
+   "gator": "11 ft 3 in male",
+   "era": "older",
+   "summary": "Killed while swimming in the park lake \u2014 the earliest fatal attack recorded in the Tampa Bay region.",
+   "sources": [
+    {
+     "title": "FWC bite records",
+     "url": "https://myfwc.com/media/zq0frjq0/alligator-bites.pdf"
+    }
+   ]
+  }
+ ]
+}

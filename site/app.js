@@ -1,0 +1,407 @@
+/* Crocodilian Sighting Atlas — map logic */
+(function () {
+  "use strict";
+
+  var D = window.ATLAS;
+  var fmt = new Intl.NumberFormat("en-US");
+  var HOME = { center: [27.88, -82.52], zoom: 9.5 };
+
+  var LEVEL_COLOR = {
+    extreme: "#ff4d4d",
+    high: "#ffb648",
+    moderate: "#c9d94a",
+    low: "#46e0bd"
+  };
+  var SEV_COLOR = { fatal: "#ff4d4d", major: "#ffb648", minor: "#ffd60a" };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function niceDate(iso) {
+    if (!iso) return "";
+    var p = iso.split("-");
+    var m = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return (+p[2] || "") + " " + (m[+p[1] - 1] || "") + " " + p[0];
+  }
+
+  /* ---------------------------------------------------------------- map */
+  var map = L.map("map", {
+    zoomControl: false,
+    minZoom: 8,
+    maxZoom: 18,
+    zoomSnap: 0.5,
+    zoomDelta: 0.5,
+    preferCanvas: true
+  }).setView(HOME.center, HOME.zoom);
+
+  L.control.zoom({ position: "bottomright" }).addTo(map);
+
+  map.createPane("maplabels");
+  map.getPane("maplabels").style.zIndex = 450;
+
+  var dark = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    { maxNativeZoom: 16, maxZoom: 19, attribution: "Basemap &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors" }
+  );
+  var labels = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+    { pane: "maplabels", maxNativeZoom: 16, maxZoom: 19 }
+  );
+  var sat = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    { maxZoom: 19, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics" }
+  );
+  dark.addTo(map);
+  labels.addTo(map);
+
+  /* -------------------------------------------------------------- stats */
+  var totalFatal = D.meta.fatal;
+  var totalMajor = D.meta.major;
+
+  function stat(n, label, cls) {
+    return '<div class="stat ' + (cls || "") + '"><b>' + n + "</b><span>" + label + "</span></div>";
+  }
+  var statsEl = document.getElementById("stats");
+  statsEl.innerHTML =
+    stat(fmt.format(D.meta.obs_total), "sightings · 2010–26") +
+    stat(D.meta.incidents, "attacks · 2021–26") +
+    stat(totalFatal, "deaths", "danger") +
+    stat(totalMajor, "serious injuries");
+
+  document.getElementById("built").textContent = D.meta.generated;
+  document.getElementById("incCount").textContent =
+    D.meta.incidents + " recent · " + D.meta.incidents_older + " earlier";
+
+  /* --------------------------------------------------------------- heat */
+  var GRADIENT = {
+    0.0: "#103a50",
+    0.18: "#175f74",
+    0.36: "#24a795",
+    0.54: "#9fd23f",
+    0.72: "#ffc247",
+    0.88: "#ff7a2f",
+    1.0: "#ff2d2d"
+  };
+
+  var year = 0;          // 0 = all, -1 = 2010-2020, else a single year
+  var heat = null;
+
+  function inFilter(y) {
+    if (year === 0) return true;
+    if (year === -1) return y <= 2020;
+    return y === year;
+  }
+
+  function heatData() {
+    var out = [];
+    for (var i = 0; i < D.points.length; i++) {
+      var p = D.points[i];
+      if (!inFilter(p[2])) continue;
+      out.push([p[0], p[1], p[3] ? 1.8 : 1]);
+    }
+    return out;
+  }
+
+  function drawHeat() {
+    if (heat) { map.removeLayer(heat); heat = null; }
+    heat = L.heatLayer(heatData(), {
+      radius: 13,
+      blur: 14,
+      max: 22,
+      minOpacity: 0.28,
+      maxZoom: 15,
+      gradient: GRADIENT
+    });
+    if (document.querySelector('[data-layer="heat"]').checked) heat.addTo(map);
+    updateBadge();
+  }
+
+  /* ------------------------------------------------------- zones layer */
+  var zoneLayer = L.layerGroup().addTo(map);
+  var incLayer = L.layerGroup().addTo(map);
+  var crocLayer = L.layerGroup().addTo(map);
+  var incidentById = {};
+  D.incidents.forEach(function (i) { incidentById[i.id] = i; });
+
+  function zonePopup(z) {
+    var incs = z.incidents.map(function (id) { return incidentById[id]; }).filter(Boolean);
+    var incHtml = incs.length
+      ? '<div class="pop-body"><strong style="color:#e9f0f5">Attacks in this zone</strong><br>' +
+        incs.map(function (i) {
+          return "• " + esc(i.name) + " — " + niceDate(i.date) +
+            ' <span class="badge ' + i.severity + '">' + i.severity.toUpperCase() + "</span>";
+        }).join("<br>") + "</div>"
+      : "";
+    return (
+      '<div class="pop-kicker">Risk zone · ' + z.level + "</div>" +
+      '<h3 class="pop-title">' + esc(z.name) + "</h3>" +
+      '<div class="pop-loc">' + esc(z.area) + " · radius " + z.radius_km + " km</div>" +
+      '<div class="pop-stats">' +
+        "<div><b>" + fmt.format(z.obs) + "</b>sightings</div>" +
+        "<div><b>" + z.dates + "</b>distinct days</div>" +
+        "<div><b>" + z.fatal + "</b>deaths</div>" +
+      "</div>" +
+      '<div class="pop-body">' + esc(z.blurb) + "</div>" +
+      incHtml
+    );
+  }
+
+  function drawZones() {
+    zoneLayer.clearLayers();
+    D.zones.forEach(function (z) {
+      if (!z.in_map) return;
+      var c = LEVEL_COLOR[z.level] || "#46e0bd";
+      L.circle([z.lat, z.lon], {
+        radius: z.radius_km * 1000,
+        color: c,
+        weight: 1.3,
+        opacity: 0.85,
+        dashArray: "4 5",
+        fillColor: c,
+        fillOpacity: z.level === "extreme" ? 0.1 : 0.055,
+        interactive: true
+      })
+        .bindPopup(zonePopup(z), { maxWidth: 320 })
+        .bindTooltip(z.name + " — risk " + Math.round(z.score) + "/100", { direction: "top" })
+        .addTo(zoneLayer);
+    });
+  }
+
+  /* -------------------------------------------------- incidents layer */
+  function incPopup(i) {
+    var src = i.sources.map(function (s) {
+      return '<a href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.title) + "</a>";
+    }).join("");
+    var bits = [];
+    if (i.age) bits.push("<div><b>" + i.age + "</b>age</div>");
+    if (i.gator) bits.push("<div><b>" + esc(i.gator) + "</b>alligator</div>");
+    bits.push("<div><b>" + esc(i.county) + "</b>county</div>");
+    return (
+      '<div class="pop-kicker">' + esc(i.county) + " · " + niceDate(i.date) + "</div>" +
+      '<h3 class="pop-title">' + esc(i.name) +
+        '<span class="badge ' + i.severity + '">' + i.severity.toUpperCase() + "</span></h3>" +
+      '<div class="pop-loc">' + esc(i.location) + "</div>" +
+      '<div class="pop-stats">' + bits.join("") + "</div>" +
+      '<div class="pop-body">' + esc(i.summary) + "</div>" +
+      '<div class="pop-src">' + src + "</div>"
+    );
+  }
+
+  function drawIncidents() {
+    incLayer.clearLayers();
+    D.incidents.forEach(function (i) {
+      var marker;
+      if (i.era === "older") {
+        marker = L.circleMarker([i.lat, i.lon], {
+          radius: 5, color: "#7f95a3", weight: 1.6, fillColor: "#7f95a3", fillOpacity: 0.12
+        });
+      } else if (i.severity === "fatal") {
+        marker = L.marker([i.lat, i.lon], {
+          icon: L.divIcon({
+            className: "fatal-pin",
+            html: "<i></i>",
+            iconSize: [15, 15],
+            iconAnchor: [7, 7]
+          }),
+          zIndexOffset: 800,
+          riseOnHover: true
+        });
+      } else {
+        marker = L.circleMarker([i.lat, i.lon], {
+          radius: i.severity === "major" ? 6 : 5,
+          color: "#0a1219",
+          weight: 1.5,
+          fillColor: SEV_COLOR[i.severity],
+          fillOpacity: 0.95
+        });
+      }
+      marker.bindPopup(incPopup(i), { maxWidth: 320 });
+      marker.bindTooltip(
+        i.severity.toUpperCase() + " · " + niceDate(i.date) + " — " + i.location,
+        { direction: "top", offset: [0, -6] }
+      );
+      marker.addTo(incLayer);
+    });
+  }
+
+  /* ------------------------------------------------------ croc layer */
+  function drawCrocs() {
+    crocLayer.clearLayers();
+    D.crocSites.forEach(function (c) {
+      var m = L.marker([c.lat, c.lon], {
+        icon: L.divIcon({ className: "croc-pin", iconSize: [12, 12], iconAnchor: [6, 6] }),
+        zIndexOffset: 600
+      });
+      m.bindPopup(
+        '<div class="pop-kicker">American crocodile · approximate</div>' +
+        '<h3 class="pop-title">' + c.name + "</h3>" +
+        '<div class="pop-loc">' + c.area + "</div>" +
+        '<div class="pop-body">' + c.note + "</div>" +
+        '<div class="pop-body" style="color:#8ba0ad">Exact coordinates are withheld: iNaturalist obscures locations for this federally threatened species. Treat this as a locality, not a pin.</div>'
+      );
+      m.addTo(crocLayer);
+    });
+  }
+
+  /* ------------------------------------------------------------- lists */
+  var zoneList = document.getElementById("zoneList");
+  var visibleZones = 10;
+
+  function renderZones() {
+    zoneList.innerHTML = "";
+    D.zones.forEach(function (z, idx) {
+      var li = document.createElement("li");
+      li.className = "zone";
+      li.dataset.level = z.level;
+      li.dataset.i = idx;
+      if (idx >= visibleZones) li.style.display = "none";
+      li.innerHTML =
+        '<div class="zone-top">' +
+          '<span class="rank">' + String(idx + 1).padStart(2, "0") + "</span>" +
+          "<h3>" + esc(z.name) + "</h3>" +
+          '<span class="score">' + Math.round(z.score) + "</span>" +
+        "</div>" +
+        '<div class="bar"><i style="width:' + Math.max(4, z.score) + '%"></i></div>' +
+        '<div class="zone-meta">' + fmt.format(z.obs) + " sightings · " +
+          (z.fatal ? z.fatal + " fatal · " : "") +
+          (z.major ? z.major + " injured · " : "") +
+          esc(z.area) + "</div>";
+      li.addEventListener("click", function () {
+        document.querySelectorAll(".zone.active").forEach(function (e) { e.classList.remove("active"); });
+        li.classList.add("active");
+        map.flyTo([z.lat, z.lon], z.radius_km > 6 ? 10 : 12, { duration: 0.9 });
+        var layer = null;
+        zoneLayer.eachLayer(function (l) {
+          if (l.getLatLng && Math.abs(l.getLatLng().lat - z.lat) < 1e-6 &&
+              Math.abs(l.getLatLng().lng - z.lon) < 1e-6) layer = l;
+        });
+        if (layer) setTimeout(function () { layer.openPopup(); }, 950);
+      });
+      zoneList.appendChild(li);
+    });
+
+    if (D.zones.length > visibleZones) {
+      var more = document.createElement("button");
+      more.className = "chip";
+      more.style.marginTop = "6px";
+      more.textContent = "Show all " + D.zones.length + " zones";
+      more.addEventListener("click", function () {
+        zoneList.querySelectorAll(".zone").forEach(function (e) { e.style.display = ""; });
+        more.remove();
+      });
+      zoneList.appendChild(more);
+    }
+  }
+
+  var incidentList = document.getElementById("incidentList");
+  function renderIncidents() {
+    incidentList.innerHTML = "";
+    var seenOlder = false;
+    D.incidents.slice().sort(function (a, b) { return b.date.localeCompare(a.date); })
+      .forEach(function (i) {
+        if (i.era === "older" && !seenOlder) {
+          seenOlder = true;
+          var head = document.createElement("li");
+          head.className = "log-head";
+          head.textContent = "Earlier records · pre-2021";
+          incidentList.appendChild(head);
+        }
+        var li = document.createElement("li");
+        li.className = "inc";
+        li.innerHTML =
+          '<span class="dot ' + i.severity + '"></span>' +
+          "<div><b>" + esc(i.name) + "</b><small>" + esc(i.location) + " · " + esc(i.county) + "</small></div>" +
+          '<span class="yr">' + i.date.slice(0, 4) + "</span>";
+        li.addEventListener("click", function () {
+          map.flyTo([i.lat, i.lon], 13, { duration: 0.9 });
+          setTimeout(function () {
+            incLayer.eachLayer(function (l) {
+              var ll = l.getLatLng();
+              if (Math.abs(ll.lat - i.lat) < 1e-6 && Math.abs(ll.lng - i.lon) < 1e-6) l.openPopup();
+            });
+          }, 950);
+        });
+        incidentList.appendChild(li);
+      });
+  }
+
+  /* ------------------------------------------------------ year filter */
+  var yearChips = document.getElementById("yearChips");
+  var badge = document.getElementById("yearBadge");
+  var note = document.getElementById("yearNote");
+  var years = Object.keys(D.by_year).map(Number).filter(function (y) { return y >= 2021; });
+  var olderCount = D.points.filter(function (p) { return p[2] <= 2020; }).length;
+
+  function countFor(y) {
+    if (y === 0) return D.meta.obs_total;
+    if (y === -1) return olderCount;
+    return D.by_year[y] || 0;
+  }
+
+  function updateBadge() {
+    var n = countFor(year);
+    badge.textContent = year === 0 ? "2010 — 2026" : year === -1 ? "2010 — 2020" : String(year);
+    badge.classList.toggle("live", year !== 0);
+    note.textContent = fmt.format(n) + " sightings";
+    statsEl.firstElementChild.firstElementChild.textContent = fmt.format(n);
+  }
+
+  function chip(label, value) {
+    var b = document.createElement("button");
+    b.className = "chip" + (value === year ? " on" : "");
+    b.textContent = label;
+    b.setAttribute("aria-pressed", value === year ? "true" : "false");
+    b.addEventListener("click", function () {
+      year = value;
+      yearChips.querySelectorAll(".chip").forEach(function (c) {
+        var on = +c.dataset.year === value;
+        c.classList.toggle("on", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      drawHeat();
+    });
+    b.dataset.year = value;
+    return b;
+  }
+  yearChips.appendChild(chip("All", 0));
+  years.forEach(function (y) { yearChips.appendChild(chip(String(y), y)); });
+  yearChips.appendChild(chip("2010–20", -1));
+
+  /* ---------------------------------------------------------- toggles */
+  document.querySelectorAll("[data-layer]").forEach(function (input) {
+    input.addEventListener("change", function () {
+      var name = input.dataset.layer;
+      var target = name === "heat" ? heat : name === "zones" ? zoneLayer : name === "incidents" ? incLayer : crocLayer;
+      if (!target) return;
+      if (input.checked) target.addTo(map); else map.removeLayer(target);
+      if (name === "heat" && input.checked && heat) heat.addTo(map);
+      if (name === "croc") drawCrocs();
+    });
+  });
+
+  /* --------------------------------------------------------- basemap */
+  document.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".seg button").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      if (b.dataset.base === "sat") { map.removeLayer(dark); sat.addTo(map); }
+      else { map.removeLayer(sat); dark.addTo(map); }
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    map.flyTo(HOME.center, HOME.zoom, { duration: 0.8 });
+  });
+
+  /* ------------------------------------------------------------ boot */
+  drawHeat();
+  drawZones();
+  drawIncidents();
+  drawCrocs();
+  renderZones();
+  renderIncidents();
+  updateBadge();
+
+  window.ATLAS_MAP = map; // handy for debugging / screenshots
+})();
