@@ -64,6 +64,7 @@ ZONES = [
 def main():
     obs = json.load(open(os.path.join(DATA, "observations.json")))["records"]
     inc = json.load(open(os.path.join(DATA, "incidents.json")))["incidents"]
+    sig = json.load(open(os.path.join(DATA, "signals.json")))["signals"]
 
     pts = []
     for r in obs:
@@ -144,6 +145,10 @@ def main():
                        and BBOX["west"] <= i["lon"] <= BBOX["east"])
         i.setdefault("era", "recent")
 
+    for g in sig:
+        g["in_map"] = (BBOX["south"] <= g["lat"] <= BBOX["north"]
+                       and BBOX["west"] <= g["lon"] <= BBOX["east"])
+
     croc_records = sum(1 for r in obs if r["taxon"] == "crocodile")
 
     croc_sites = [
@@ -171,11 +176,15 @@ def main():
             "incidents_older": sum(1 for i in inc if i["era"] == "older"),
             "fatal": sum(1 for i in inc if i["era"] == "recent" and i["severity"] == "fatal"),
             "major": sum(1 for i in inc if i["era"] == "recent" and i["severity"] == "major"),
+            "signals": len(sig),
+            "signals_by_type": {t: sum(1 for g in sig if g["type"] == t)
+                                for t in ("sign", "advisory", "removal", "social")},
         },
         "by_year": dict(sorted(by_year.items())),
         "points": [[round(p[0], 5), round(p[1], 5), p[2], p[3]] for p in pts],
         "zones": zones,
         "crocSites": croc_sites,
+        "signals": sig,
         "incidents": inc,
     }
 

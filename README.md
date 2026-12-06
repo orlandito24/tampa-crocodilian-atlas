@@ -16,6 +16,7 @@ been attacked. Built to answer one question: **which waters should I stay out of
 | `atlas-tampa-sightings.png` | High-resolution static poster of the same data |
 | `data/observations.json` | 8,837 raw geotagged iNaturalist records, 2010–2026 |
 | `data/incidents.json` | 26 curated incidents (19 since 2021 + 7 earlier), fully sourced |
+| `data/signals.json` | 29 warning signals: signs, advisories, removals and public reports |
 | `data/incidents.csv` | Flat export of the incident table |
 | `data/analysis.json` | Aggregates: counts by year/month, top places, top 1 km cells |
 | `scripts/` | Reproducible pipeline: fetch → analyse → build → render, plus UI tests |
@@ -38,10 +39,11 @@ are all local.
 - **Search** any town, park or address in the bar at the top — results combine the
   built-in risk zones and incident sites with OpenStreetMap geocoding, and selecting
   one zooms the map there.
-- **Explore** tab: filter by year, toggle layers, click a risk zone or incident to
-  fly to it.
+- **Explore** tab: filter by year, toggle layers, click a risk zone, incident or
+  warning signal to fly to it.
 - **Metrics** tab: sightings and attacks by year (click a year bar to filter the
-  map), outcomes, attacks by county, seasonality and the zone ranking.
+  map), outcomes, warning-signal counts, attacks by county, seasonality and the
+  zone ranking.
 
 ## How the map is made
 
@@ -52,6 +54,11 @@ east to Plant City). Records are de-duplicated, and captive animals, obscured
 locations and fixes worse than 500 m are dropped, leaving **7,090 map points**.
 Density is a kernel-smoothed count, so a cluster means "many separate people
 reported an alligator here on many separate days" — not one photographer.
+
+**Warning signals.** Beyond bites, the atlas maps evidence that animals are
+established somewhere: documented warning/prohibition signs, official advisories,
+specific nuisance removals, and public social reports at named places. Each
+record is sourced and carries a confidence level (social posts are marked low).
 
 **Attacks.** Cross-checked against FWC's official bite table
 (*Alligator Bites on People in Florida*, updated Feb 2026) and contemporaneous
@@ -79,6 +86,11 @@ careful, not a probability of being bitten.
 - **Lettuce Lake Park** is the densest sighting cluster in the dataset (1,917
   records on 747 distinct days), but has no recorded attack — a reminder that
   abundance and incidents are different things.
+- **29 warning signals** (7 signs, 5 advisories, 9 removals, 8 public reports).
+  Signs and advisories cluster at the repeat-incident sites — Taylor Lake, McKay
+  Creek, Lake Kissimmee — while removals show how far large animals travel into
+  suburbia: Temple Terrace, Seffner, FishHawk, Wesley Chapel and New Tampa all
+  had 7–12 ft alligators removed from streets, ponds or parking lots.
 - American crocodiles are present but **not established**: confirmed individuals
   reach their Gulf-coast northern limit at **Lake Tarpon**. Exact crocodile
   coordinates are withheld by iNaturalist because the species is federally
@@ -125,7 +137,7 @@ Wildlife Conservation Commission · local press. Basemap © Esri / OpenStreetMap
 ## Tests
 
 `scripts/qa.py` drives the real interface in headless Firefox through
-geckodriver: 50 assertions covering boot, click-to-zoom, year filtering, the
+geckodriver: 55 assertions covering boot, click-to-zoom, year filtering, the
 metrics charts, search (including keyboard and no-result cases), every layer
 toggle, satellite mode, responsive layout and the heat layer's behaviour during
 animated flights. It then runs a chaos monkey of randomised interactions and

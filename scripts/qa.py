@@ -186,11 +186,11 @@ def main():
         check("explore tab active", p["tab"] == "explore" and p["explore"])
         check("zones rendered (>= 10)", d.js("return document.querySelectorAll('#zoneList .zone').length;") >= 10)
         check("incidents rendered (26)", d.js("return document.querySelectorAll('#incidentList .inc').length;") == 26)
+        check("signals rendered (29)", d.js("return document.querySelectorAll('#signalList .inc').length;") == 29)
         check("stats show 7,090", "7,090" in d.js("return document.getElementById('stats').innerText;"))
 
         print("\n== click-to-zoom ==")
         d.js("document.querySelector('#zoneList .zone').click(); return 1;")
-        time.sleep(0.25)
         mid = probe(d)
         check("heat hidden during fly", mid["heatHidden"] is True, mid)
         p = settle(d)
@@ -202,8 +202,9 @@ def main():
         p = settle(d)
         check("incident click moves map", p["zoom"] >= 12, p)
 
+        d.js("document.getElementById('reset').click(); return 1;")
+        settle(d)
         d.js("document.querySelector('#zoneList .zone').click(); document.querySelector('.chip[data-year=\"2025\"]').click(); return 1;")
-        time.sleep(0.35)
         p = probe(d)
         check("heat stays hidden when filtered mid-flight", p["heatHidden"] is True, p)
         p = settle(d)
@@ -231,6 +232,7 @@ def main():
         check("county rows", d.js("return document.querySelectorAll('#countyChart .hbar').length;") >= 8)
         check("12 month bars", d.js("return document.querySelectorAll('#monthChart .bar').length;") == 12)
         check("metric zones", d.js("return document.querySelectorAll('#metricZones .zone').length;") == 8)
+        check("signal chart rows", d.js("return document.querySelectorAll('#signalChart .hbar').length;") == 3)
 
         d.js("document.querySelector('#metricZones .zone').click(); return 1;")
         p = settle(d)
@@ -262,6 +264,15 @@ def main():
         d.js("document.getElementById('clearQ').click(); return 1;")
         check("clear search", d.js("return document.getElementById('q').value;") == "")
 
+        d.js("var q=document.getElementById('q'); q.value='Rowlett'; q.dispatchEvent(new Event('input',{bubbles:true})); return 1;")
+        time.sleep(1.2)
+        check("search finds a sign record",
+              d.js("return document.querySelectorAll('#results .ico.signal').length;") >= 1)
+        d.js("document.querySelector('#results .result').dispatchEvent(new MouseEvent('mousedown',{bubbles:true})); return 1;")
+        p = settle(d)
+        check("sign result zooms + pops", p["zoom"] >= 12 and p["popups"] >= 1, p)
+        d.js("document.getElementById('clearQ').click(); return 1;")
+
         print("\n== keyboard + edge cases ==")
         d.js("var q=document.getElementById('q'); q.value='Tampa'; q.dispatchEvent(new Event('input',{bubbles:true})); return 1;")
         time.sleep(1.2)
@@ -287,7 +298,7 @@ def main():
         time.sleep(0.5)
         check("heat toggles on", probe(d)["canvas"])
 
-        for layer, key, minimum in [("zones", "zones", 18), ("incidents", "incidents", 26), ("croc", "crocs", 3)]:
+        for layer, key, minimum in [("zones", "zones", 18), ("incidents", "incidents", 26), ("croc", "crocs", 3), ("signals", "signals", 29)]:
             on0 = d.js(f"return window.ATLAS_MAP.hasLayer(window.ATLAS_LAYERS.{key});")
             d.js(f"document.querySelector('[data-layer={layer}]').click(); return 1;")
             time.sleep(0.3)
@@ -322,7 +333,7 @@ def main():
             "var a=[...document.querySelectorAll('#incidentList .inc')]; a[Math.floor(Math.random()*Math.min(a.length,12))].click();",
             "var a=[...document.querySelectorAll('.chip')]; a[Math.floor(Math.random()*a.length)].click();",
             "document.querySelectorAll('.tab')[Math.floor(Math.random()*2)].click();",
-            "var l=['heat','zones','incidents','croc']; document.querySelector('[data-layer='+l[Math.floor(Math.random()*4)]+']').click();",
+            "var l=['heat','zones','incidents','croc','signals']; document.querySelector('[data-layer='+l[Math.floor(Math.random()*5)]+']').click();",
             "document.querySelectorAll('.seg button')[Math.floor(Math.random()*2)].click();",
             "document.querySelectorAll('.seg button')[0].click();",
             "document.getElementById('reset').click();",

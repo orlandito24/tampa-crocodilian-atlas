@@ -52,6 +52,7 @@
           <label class="switch"><input type="checkbox" checked data-layer="zones"><span class="track"></span><span class="label">Risk zones</span></label>
           <label class="switch"><input type="checkbox" checked data-layer="incidents"><span class="track"></span><span class="label">Attacks</span></label>
           <label class="switch"><input type="checkbox" checked data-layer="croc"><span class="track"></span><span class="label">Crocodiles</span></label>
+          <label class="switch"><input type="checkbox" checked data-layer="signals"><span class="track"></span><span class="label">Signs &amp; reports</span></label>
         </div>
       </section>
 
@@ -66,6 +67,17 @@
       <section class="block">
         <div class="block-head"><h2>Risk zones</h2><span class="note">0–100 score</span></div>
         <ol id="zoneList" class="zones"></ol>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Signs &amp; reports</h2><span id="signalCount" class="note"></span></div>
+        <div class="sig-key">
+          <span><i class="sig-dot sign"></i>sign</span>
+          <span><i class="sig-dot advisory"></i>advisory</span>
+          <span><i class="sig-dot removal"></i>removed</span>
+          <span><i class="sig-dot social"></i>public report</span>
+        </div>
+        <ul id="signalList" class="incidents"></ul>
       </section>
 
       <section class="block">
@@ -95,6 +107,12 @@
           <div class="donut" id="donut"><span id="donutTotal"></span></div>
           <ul class="donut-legend" id="donutLegend"></ul>
         </div>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Warning signals</h2><span class="note">non-bite records</span></div>
+        <div class="hbars" id="signalChart"></div>
+        <p class="chart-note">Signs, advisories, removals and public reports flag places where animals are established even when nothing happened.</p>
       </section>
 
       <section class="block">

@@ -1,0 +1,474 @@
+{
+  "note": "Non-bite presence signals: documented warning/prohibition signs, official advisories, specific nuisance removals, and public social reports at named places. These are leading indicators that crocodilians are established or repeatedly seen somewhere, even when no attack occurred. Confidence: high = agency/news, medium = park or tourism source, low = public social post (unverified).",
+  "signals": [
+    {
+      "id": "rowlett-sign",
+      "type": "sign",
+      "date": "2019-09-29",
+      "title": "Warning sign at Rowlett Park — gator caught beside it",
+      "place": "Rowlett Park, Tampa",
+      "county": "Hillsborough",
+      "lat": 28.0256,
+      "lon": -82.4318,
+      "approx": false,
+      "confidence": "high",
+      "summary": "Tampa PD posted photos of a large alligator resting next to the city's 'Warning: Alligators' sign, then had a trapper remove it. A dog was killed here in 2015 and large gators are removed regularly.",
+      "sources": [
+        {"title": "FOX 13 Tampa Bay", "url": "https://www.fox13news.com/news/large-gator-captured-next-to-alligator-warning-sign-at-tampa-park"},
+        {"title": "Creative Loafing", "url": "https://www.cltampa.com/arts/the-best-tampa-bay-parks-and-hikes-for-seeing-alligators-in-the-wild-16555506/"}
+      ]
+    },
+    {
+      "id": "taylor-noswim",
+      "type": "sign",
+      "date": "2022-05-31",
+      "title": "'No Swimming' and alligator signs at Taylor Lake",
+      "place": "John S. Taylor Park, Largo",
+      "county": "Pinellas",
+      "lat": 27.9017,
+      "lon": -82.8062,
+      "approx": false,
+      "confidence": "high",
+      "summary": "The lake carries 'No Swimming' signs and an alligator warning. The man killed in May 2022 was known to enter the water despite the signs; a second bite happened here in 2020.",
+      "sources": [
+        {"title": "ABC News", "url": "https://abcnews.com/US/florida-man-killed-suspected-alligator-attack-police/story?id=85088320"},
+        {"title": "Creative Loafing", "url": "https://www.cltampa.com/arts/the-best-tampa-bay-parks-and-hikes-for-seeing-alligators-in-the-wild-16555506/"}
+      ]
+    },
+    {
+      "id": "mckay-signs",
+      "type": "sign",
+      "date": "2024-03-14",
+      "title": "Fencing and gator signs installed along McKay Creek",
+      "place": "McKay Creek, Largo",
+      "county": "Pinellas",
+      "lat": 27.8927,
+      "lon": -82.8071,
+      "approx": false,
+      "confidence": "high",
+      "summary": "After the September 2023 fatal attack, Pinellas County fenced the culvert area and posted signs warning people to keep away from the canal. A witness reported another large gator still using the creek.",
+      "sources": [
+        {"title": "Bay News 9", "url": "https://baynews9.com/fl/tampa/news/2024/03/14/sabrina-peckham-alligator-death-"}
+      ]
+    },
+    {
+      "id": "bartlett-sign",
+      "type": "sign",
+      "date": "2022-03-16",
+      "title": "'Beware of Alligators' sign at Bartlett Pond",
+      "place": "Bartlett Pond, St. Petersburg",
+      "county": "Pinellas",
+      "lat": 27.7540,
+      "lon": -82.6423,
+      "approx": true,
+      "confidence": "high",
+      "summary": "Photograph archived by USF shows 'No Swimming' and 'Beware of Alligators' signs at the mangrove edge of Bartlett Pond — a residential stormwater pond with public shoreline.",
+      "sources": [
+        {"title": "USF Digital Commons", "url": "https://digitalcommons.usf.edu/tampa_bay_waterways_images/15"}
+      ]
+    },
+    {
+      "id": "tampa-palms-signs",
+      "type": "sign",
+      "date": "2023-07-01",
+      "title": "Tampa Palms ponds posted against fishing and swimming",
+      "place": "Tampa Palms, Tampa",
+      "county": "Hillsborough",
+      "lat": 28.1150,
+      "lon": -82.3700,
+      "approx": true,
+      "confidence": "medium",
+      "summary": "The community's HOA newsletter says every pond is posted 'No Fishing, Swimming or Boating' and notes the alligator warning signs remain after other signs are stolen. It cites an FWC ranger estimate of 10,000+ gators in the surrounding river/creek area.",
+      "sources": [
+        {"title": "Tampa Palms HOA newsletter", "url": "https://tpoa.net/July2025.pdf"}
+      ]
+    },
+    {
+      "id": "usf-castor-sign",
+      "type": "sign",
+      "date": "2024-02-27",
+      "title": "No-swimming sign at USF Castor Beach",
+      "place": "Castor Beach, University of South Florida",
+      "county": "Hillsborough",
+      "lat": 28.0636,
+      "lon": -82.4135,
+      "approx": true,
+      "confidence": "high",
+      "summary": "A 'no swimming' sign stands at the campus pond. In February 2024 a small alligator was found basking on the sandbank within 10 feet of students; another was removed from the same pond the previous year.",
+      "sources": [
+        {"title": "USF Oracle", "url": "https://www.usforacle.com/2024/03/18/usfs-castor-beach-what-lies-beneath-the-surface/"}
+      ]
+    },
+    {
+      "id": "alopez-sign",
+      "type": "advisory",
+      "date": "2023-10-20",
+      "title": "Alligator warning at Al Lopez Park",
+      "place": "Al Lopez Park, Tampa",
+      "county": "Hillsborough",
+      "lat": 27.9864,
+      "lon": -82.5032,
+      "approx": false,
+      "confidence": "medium",
+      "summary": "Park with a large pond and boardwalk where viral videos of big alligators recur; a dog was taken by a gator here in 2008. Local guides explicitly warn visitors.",
+      "sources": [
+        {"title": "Creative Loafing", "url": "https://www.cltampa.com/arts/the-best-tampa-bay-parks-and-hikes-for-seeing-alligators-in-the-wild-16555506/"}
+      ]
+    },
+    {
+      "id": "chesnut-signs",
+      "type": "advisory",
+      "date": "2023-10-20",
+      "title": "Lake Tarpon: no swimming, gators and crocodiles",
+      "place": "John Chesnut Sr. Park, Palm Harbor",
+      "county": "Pinellas",
+      "lat": 28.0950,
+      "lon": -82.7180,
+      "approx": false,
+      "confidence": "high",
+      "summary": "Swimming is prohibited at the park. Lake Tarpon holds a dense alligator population and is the northern limit of Florida's American crocodile range; an 11-ft, 700-lb crocodile was removed here in 2013. Visitors report crocodiles basking from the boardwalk.",
+      "sources": [
+        {"title": "Creative Loafing", "url": "https://www.cltampa.com/arts/the-best-tampa-bay-parks-and-hikes-for-seeing-alligators-in-the-wild-16555506/"},
+        {"title": "Patch (2013 croc)", "url": "https://patch.com/florida/palmharbor/trappers-catch-11footlong-crocodile-in-lake-tarpon"}
+      ]
+    },
+    {
+      "id": "lakekiss-sign",
+      "type": "sign",
+      "date": "2025-09-11",
+      "title": "Large warning sign installed at Lake Kissimmee State Park",
+      "place": "Lake Kissimmee State Park, Lake Wales",
+      "county": "Polk",
+      "lat": 27.9416,
+      "lon": -81.3636,
+      "approx": false,
+      "confidence": "high",
+      "summary": "After the May 2025 fatal canoeing attack — the third attack at the park in two months — the Polk County Sheriff's Office installed a large warning sign. Seven alligators 7–12 ft were removed in the three days after the death.",
+      "sources": [
+        {"title": "Tampa Bay 28", "url": "https://www.tampabay28.com/news/local-news/i-team-investigates/its-not-just-bad-luck-woman-blames-overpopulation-for-fatal-alligator-attack-in-lake-kissimmee"}
+      ]
+    },
+    {
+      "id": "weeki-noswim",
+      "type": "advisory",
+      "date": "2026-09-07",
+      "title": "No-swimming preserve — child bitten on sandbar",
+      "place": "Weeki Wachee Preserve, Spring Hill",
+      "county": "Hernando",
+      "lat": 28.4895,
+      "lon": -82.6443,
+      "approx": true,
+      "confidence": "high",
+      "summary": "Swimming is prohibited throughout the preserve and signs are posted. A child swimming from a sandbar was bitten by a 9–12 ft alligator on Labor Day 2026; FWC opened a swimming-violation investigation.",
+      "sources": [
+        {"title": "FOX 13 Tampa Bay", "url": "https://www.fox13news.com/news/alligator-attacks-child-weeki-wachee-preserve-hcso"}
+      ]
+    },
+    {
+      "id": "hernando-noswim",
+      "type": "advisory",
+      "date": "2018-08-22",
+      "title": "Lake Hernando beach closed; no-swim signs",
+      "place": "Lake Hernando Park, Inverness",
+      "county": "Citrus",
+      "lat": 28.9218,
+      "lon": -82.3637,
+      "approx": true,
+      "confidence": "high",
+      "summary": "After a woman was bitten while bathing at 1 a.m., county crews posted 'no swimming' signs and FWC noted 36 nuisance alligators had been removed from the lake since 2011.",
+      "sources": [
+        {"title": "AP News", "url": "https://apnews.com/general-news-d3ef24685cdf470fbec45ac0c768a6cd"},
+        {"title": "Citrus County Chronicle", "url": "https://www.chronicleonline.com/news/local/park-to-reopen-after-trapper-nabs-two-gators-in-lake-hernando/article_c418c43a-a6ed-11e8-b877-37c978bfae1a.html"}
+      ]
+    },
+    {
+      "id": "tarpon-croc-sign",
+      "type": "advisory",
+      "date": "2013-07-08",
+      "title": "Crocodile known in Lake Tarpon for a year before capture",
+      "place": "Lake Tarpon, Tarpon Springs",
+      "county": "Pinellas",
+      "lat": 28.1150,
+      "lon": -82.7300,
+      "approx": true,
+      "confidence": "high",
+      "summary": "Residents reported a crocodile in the lake for more than a year before an 11-ft, 700-lb animal was removed in 2013 — the northernmost capture on the Gulf coast at the time.",
+      "sources": [
+        {"title": "NBC 6 South Florida", "url": "https://www.nbcmiami.com/news/local/11-foot-crocodile-found-in-lake-tarpon/1924472/"}
+      ]
+    },
+    {
+      "id": "sargeant-removal",
+      "type": "removal",
+      "date": "2024-05-17",
+      "title": "9-ft 'Sergeant' removed from Sargeant Park",
+      "place": "John B. Sargeant Sr. Park, Thonotosassa",
+      "county": "Hillsborough",
+      "lat": 28.1380,
+      "lon": -82.2470,
+      "approx": true,
+      "confidence": "high",
+      "summary": "Park rangers called trappers about a 9-ft alligator in the Hillsborough River that approached people — a sign it had been fed. Removed from the fishing pier area.",
+      "sources": [
+        {"title": "WFLA", "url": "https://www.wfla.com/news/hillsborough-county/dangerous-9-foot-alligator-wrangled-in-thonotosassa-named-sergeant-by-trappers/"}
+      ]
+    },
+    {
+      "id": "meadowood-removal",
+      "type": "removal",
+      "date": "2025-05-16",
+      "title": "7-ft gator roaming Temple Terrace condo complex",
+      "place": "Meadowood, Temple Terrace",
+      "county": "Hillsborough",
+      "lat": 28.0279,
+      "lon": -82.3658,
+      "approx": false,
+      "confidence": "high",
+      "summary": "Temple Terrace police reported a 7-ft alligator moving through the Meadowood community; an FWC trapper relocated it.",
+      "sources": [
+        {"title": "FOX 13 Tampa Bay", "url": "https://www.fox13news.com/news/large-alligator-wrangled-relocated-from-condo-community-ttpd"}
+      ]
+    },
+    {
+      "id": "cocacola-removal",
+      "type": "removal",
+      "date": "2024-03-22",
+      "title": "450-lb 'Coca-Cola' gator relocated from retention pond",
+      "place": "Fowler Ave retention pond, Temple Terrace",
+      "county": "Hillsborough",
+      "lat": 28.0545,
+      "lon": -82.3873,
+      "approx": true,
+      "confidence": "high",
+      "summary": "A 9-ft, 450-lb alligator living in a retention pond near the old Coca-Cola plant was relocated after neighbours worried about a hole in the fence. Rescuers believe it had been fed by nearby workers.",
+      "sources": [
+        {"title": "WTSP", "url": "https://www.wtsp.com/article/news/local/hillsboroughcounty/450-pound-gator-new-home-tampa-reptile-farm/67-a99d7c13-0977-45a6-93ea-3071d71b614f"},
+        {"title": "FOX 13 Tampa Bay", "url": "https://www.fox13news.com/news/temple-terraces-coca-cola-gator-moved-to-a-new-home"}
+      ]
+    },
+    {
+      "id": "seffner-mlk",
+      "type": "removal",
+      "date": "2024-04-15",
+      "title": "Nearly 12-ft 'MLK' caught in traffic on MLK Blvd",
+      "place": "MLK Boulevard, Seffner",
+      "county": "Hillsborough",
+      "lat": 27.9836,
+      "lon": -82.2757,
+      "approx": true,
+      "confidence": "high",
+      "summary": "A nearly 12-ft alligator was caught in traffic on MLK Boulevard in Seffner and relocated — one of several large animals removed from the Tampa suburbs that spring.",
+      "sources": [
+        {"title": "WFLA", "url": "https://www.wfla.com/news/hillsborough-county/dangerous-9-foot-alligator-wrangled-in-thonotosassa-named-sergeant-by-trappers/"}
+      ]
+    },
+    {
+      "id": "fishhawk-elvis",
+      "type": "removal",
+      "date": "2025-05-06",
+      "title": "9-ft 'Elvis' removed from FishHawk preschool lot",
+      "place": "FishHawk Early Learning Preschool, Lithia",
+      "county": "Hillsborough",
+      "lat": 27.8522,
+      "lon": -82.2629,
+      "approx": true,
+      "confidence": "high",
+      "summary": "Families arriving at a FishHawk preschool found a 9-ft alligator in the parking lot. Deputies kept people back while a trapper removed it.",
+      "sources": [
+        {"title": "FOX 13 Tampa Bay", "url": "https://www.fox13news.com/news/video-alligator-removed-from-fish-hawk-preschool-parking-lot"}
+      ]
+    },
+    {
+      "id": "wesley-chapel-school",
+      "type": "removal",
+      "date": "2024-04-30",
+      "title": "9-ft gator walking down a Wesley Chapel street",
+      "place": "Wesley Chapel (near elementary school)",
+      "county": "Pasco",
+      "lat": 28.1866,
+      "lon": -82.3661,
+      "approx": true,
+      "confidence": "high",
+      "summary": "A 9-ft alligator walking down a residential street near a school was captured after briefly throwing the trapper; FWC confirmed the removal.",
+      "sources": [
+        {"title": "WTSP", "url": "https://www.wtsp.com/article/news/local/hillsboroughcounty/florida-gator-wrangled-near-wesley-chapel-school/67-978e2e4e-9bc0-4acd-8ca3-c780e967a38c"}
+      ]
+    },
+    {
+      "id": "new-tampa-removal",
+      "type": "removal",
+      "date": "2018-03-30",
+      "title": "7-ft gator roaming a New Tampa neighbourhood",
+      "place": "New Tampa",
+      "county": "Hillsborough",
+      "lat": 28.1100,
+      "lon": -82.3800,
+      "approx": true,
+      "confidence": "high",
+      "summary": "Residents reported a 7-ft alligator wandering through a New Tampa neighbourhood; it was removed after waking a family.",
+      "sources": [
+        {"title": "Reddit r/tampa (WFLA link)", "url": "https://www.reddit.com/r/tampa/comments/889rq7/7foot_gator_removed_after_roaming_in_a/"}
+      ]
+    },
+    {
+      "id": "usf-removal",
+      "type": "removal",
+      "date": "2023-06-01",
+      "title": "Alligator removed from USF campus pond",
+      "place": "Castor Beach, University of South Florida",
+      "county": "Hillsborough",
+      "lat": 28.0636,
+      "lon": -82.4135,
+      "approx": true,
+      "confidence": "high",
+      "summary": "USF's environmental safety office confirmed a small alligator had been removed from the Castor Beach pond the year before the February 2024 sighting.",
+      "sources": [
+        {"title": "USF Oracle", "url": "https://www.usforacle.com/2024/03/18/usfs-castor-beach-what-lies-beneath-the-surface/"}
+      ]
+    },
+    {
+      "id": "lakekiss-removals",
+      "type": "removal",
+      "date": "2025-05-09",
+      "title": "Seven large alligators removed after fatal attack",
+      "place": "Lake Kissimmee State Park, Lake Wales",
+      "county": "Polk",
+      "lat": 27.9416,
+      "lon": -81.3636,
+      "approx": false,
+      "confidence": "high",
+      "summary": "Nuisance trappers removed seven alligators between roughly 7 and 12 feet in the three days after Cynthia Diekema was killed — an unusually dense concentration around one park.",
+      "sources": [
+        {"title": "Tampa Bay 28", "url": "https://www.tampabay28.com/news/local-news/i-team-investigates/its-not-just-bad-luck-woman-blames-overpopulation-for-fatal-alligator-attack-in-lake-kissimmee"}
+      ]
+    },
+    {
+      "id": "reddit-lettuce",
+      "type": "social",
+      "date": "2024-05-27",
+      "title": "Kayaker saw six gators in 45 minutes",
+      "place": "Lettuce Lake Park, Tampa",
+      "county": "Hillsborough",
+      "lat": 28.0740,
+      "lon": -82.3740,
+      "approx": false,
+      "confidence": "low",
+      "summary": "Popular r/tampa post: 'I quit kayaking at Lettuce Lake Park today after 45 minutes. Saw six gators.' Commenters note gators congregate near the boardwalk because people feed them.",
+      "sources": [
+        {"title": "Reddit r/tampa", "url": "https://www.reddit.com/r/tampa/comments/1d1wq0r/i_quit_kayaking_at_lettuce_lake_park_today_after/"}
+      ]
+    },
+    {
+      "id": "reddit-bayshore",
+      "type": "social",
+      "date": "2024-07-05",
+      "title": "Large gator photographed from Bayshore Boulevard",
+      "place": "Hillsborough River at Bayshore, Tampa",
+      "county": "Hillsborough",
+      "lat": 27.9400,
+      "lon": -82.4700,
+      "approx": true,
+      "confidence": "low",
+      "summary": "r/tampa photo of a very large alligator in the Hillsborough River beside Bayshore Boulevard near Tampa General, drawing hundreds of comments.",
+      "sources": [
+        {"title": "Reddit r/tampa", "url": "https://www.reddit.com/r/tampa/comments/1dw2k50/huge_alligator_spotted_on_bayshore_in_the_river/"}
+      ]
+    },
+    {
+      "id": "reddit-sawgrass",
+      "type": "social",
+      "date": "2025-08-14",
+      "title": "9-ft gator by the tower, baby near boardwalk",
+      "place": "Sawgrass Lake Park, St. Petersburg",
+      "county": "Pinellas",
+      "lat": 27.8360,
+      "lon": -82.6730,
+      "approx": false,
+      "confidence": "low",
+      "summary": "Locals in r/StPetersburgFL describe seeing at least one gator every visit, including a 9-ft animal near the observation tower and a 2-ft juvenile by the boardwalk.",
+      "sources": [
+        {"title": "Reddit r/StPetersburgFL", "url": "https://www.reddit.com/r/StPetersburgFL/comments/1mq8o2t/is_sawgrass_lake_park_the_best_park_to_see_gators/"}
+      ]
+    },
+    {
+      "id": "reddit-boyd",
+      "type": "social",
+      "date": "2025-06-21",
+      "title": "Gators 'always' off the Boyd Hill boardwalks",
+      "place": "Boyd Hill Nature Preserve, St. Petersburg",
+      "county": "Pinellas",
+      "lat": 27.7225,
+      "lon": -82.6575,
+      "approx": false,
+      "confidence": "low",
+      "summary": "r/StPetersburgFL thread on where to see wildlife: 'Boyd Hill's got a ton of gators chilling off the boardwalks in Lake Maggiore.'",
+      "sources": [
+        {"title": "Reddit r/StPetersburgFL", "url": "https://www.reddit.com/r/StPetersburgFL/comments/1lgu04y/sawgrass_lake_park/"}
+      ]
+    },
+    {
+      "id": "reddit-cliff",
+      "type": "social",
+      "date": "2024-04-17",
+      "title": "Gator seen at Cliff Stephens Park",
+      "place": "Cliff Stephens Park, Clearwater",
+      "county": "Pinellas",
+      "lat": 27.9740,
+      "lon": -82.7226,
+      "approx": false,
+      "confidence": "low",
+      "summary": "Commenter in r/florida reports a gator at Cliff Stephens within the previous three weeks — the same disc-golf pond where an 11-ft gator bit a man in 2018.",
+      "sources": [
+        {"title": "Reddit r/florida", "url": "https://www.reddit.com/r/florida/comments/1c5whsg/i_want_to_see_a_gator_where_can_i_spot_one_in/"}
+      ]
+    },
+    {
+      "id": "reddit-eagle",
+      "type": "social",
+      "date": "2024-04-17",
+      "title": "Gator seen at Eagle Lake Park",
+      "place": "Eagle Lake Park, Largo",
+      "county": "Pinellas",
+      "lat": 27.9313,
+      "lon": -82.7646,
+      "approx": false,
+      "confidence": "low",
+      "summary": "Same r/florida thread names Eagle Lake Park among three Pinellas parks where the commenter had seen alligators in the previous three weeks.",
+      "sources": [
+        {"title": "Reddit r/florida", "url": "https://www.reddit.com/r/florida/comments/1c5whsg/i_want_to_see_a_gator_where_can_i_spot_one_in/"}
+      ]
+    },
+    {
+      "id": "tripadvisor-chesnut-croc",
+      "type": "social",
+      "date": "2023-02-01",
+      "title": "Visitor reports a crocodile basking at Lake Tarpon",
+      "place": "John Chesnut Sr. Park, Palm Harbor",
+      "county": "Pinellas",
+      "lat": 28.0950,
+      "lon": -82.7180,
+      "approx": false,
+      "confidence": "low",
+      "summary": "TripAdvisor review describes a 'crocodile basking in the sun by the water's bank' at the park. Plausible for Lake Tarpon, but a public review is not a verified identification.",
+      "sources": [
+        {"title": "TripAdvisor review", "url": "https://www.tripadvisor.com/Attraction_Review-g34535-d3681599-Reviews-John_Chesnut_Sr_Park-Palm_Harbor_Florida.html"}
+      ]
+    },
+    {
+      "id": "reddit-apt-pond",
+      "type": "social",
+      "date": "2025-04-27",
+      "title": "Large gator in an apartment-complex pond",
+      "place": "Tampa apartment complex (area withheld)",
+      "county": "Hillsborough",
+      "lat": 27.9500,
+      "lon": -82.4572,
+      "approx": true,
+      "confidence": "low",
+      "summary": "r/tampa post: neighbours saw a large alligator in the complex pond that weekend and asked how to walk a small dog safely. The exact complex was not named.",
+      "sources": [
+        {"title": "Reddit r/tampa", "url": "https://www.reddit.com/r/tampa/comments/1k9hliw/alligators_and_dogs/"}
+      ]
+    }
+  ]
+}

@@ -122,6 +122,65 @@ Showing that Taylor Lake/McKay Creek has produced incidents in **2020, 2022 and
 - Crocodiles are generally shy and fish-eating; the risk profile is much lower
   than for alligators, but they are large animals and should be left alone.
 
+
+## 5. Warning signals — signs, advisories, removals, social reports
+
+Bites are the tail of the distribution. To catch places where crocodilians are
+established *before* something happens, 29 additional records were compiled
+(`data/signals.json`), each sourced:
+
+| Type | Count | What it means |
+|---|---|---|
+| Warning / prohibition sign | 7 | A physical sign documented at the water's edge |
+| Official advisory | 5 | Agency no-swim rule, closure or public warning |
+| Specific removal | 9 | A named alligator/crocodile removed from that spot |
+| Public social report | 8 | A geotagged or place-named public post |
+
+**What the signs show.** Signage is not random — it clusters where agencies have
+already had incidents:
+
+- **Taylor Lake, Largo** — "No Swimming" plus alligator warning; the 2022 victim
+  entered past them. A second bite occurred here in 2020.
+- **McKay Creek, Largo** — after the 2023 death, Pinellas County fenced the
+  culvert and posted gator signs; a witness reported another large animal still
+  using the creek.
+- **Rowlett Park, Tampa** — city "Warning: Alligators" sign; Tampa PD photographed
+  a large gator resting beside it in 2019. A dog was killed here in 2015.
+- **Bartlett Pond, St. Petersburg** — archived photo shows "No Swimming" and
+  "Beware of Alligators" signs on a residential pond.
+- **Lake Kissimmee State Park** — Polk County installed a large warning sign after
+  the May 2025 fatal attack; seven alligators 7–12 ft were removed in three days.
+- **Weeki Wachee Preserve / Lake Hernando** — swimming prohibited, signs posted,
+  and both have produced bites (2026, 2018).
+- **Tampa Palms** — every stormwater pond is posted "No Fishing, Swimming or
+  Boating", with alligator warning signs kept even when other signs are stolen.
+
+**Removals map the residential spread.** Nine specific removals were geolocated.
+They are not attacks, but they show how routinely large animals turn up in built
+areas: a 450-lb "Coca-Cola" gator in a Fowler Ave retention pond, a 12-ft "MLK"
+in traffic in Seffner, a 9-ft gator in a FishHawk preschool car park, a 9-ft
+walking down a Wesley Chapel street near a school, a 7-ft in a Temple Terrace
+condo complex, a 9-ft "Sergeant" that approached anglers at Sargeant Park, and a
+7-ft roaming New Tampa.
+
+**Social reports fill the gaps.** Public posts are weaker evidence but often
+precede official data: a kayaker counting six gators at Lettuce Lake in 45
+minutes (May 2024), a large gator photographed from Bayshore Boulevard (July
+2024), regular 9-ft sightings by the Sawgrass Lake tower, "a ton of gators" off
+the Boyd Hill boardwalks, and recent sightings at Cliff Stephens and Eagle Lake.
+These are marked **low confidence** and shown separately from official records.
+
+**Crocodile-specific signage.** FWC publishes a "Do not feed or harass
+crocodiles" sign (English/Spanish) used in south Florida. In this region the
+northern crocodile frontier is **Lake Tarpon**: residents reported a crocodile
+for a year before an 11-ft, 700-lb animal was removed in 2013, and visitors still
+report crocodiles basking at John Chesnut Sr. Park.
+
+**Interpretation.** A sign means "agency acknowledges the risk", not "an animal
+is there today". A removal is point-in-time. A social report is unverified. What
+they add collectively is *coverage between incidents* — the quiet ponds and
+parks where the next interaction is statistically more likely to start.
+
 ## 6. Statewide context (FWC)
 
 | Year | Unprovoked bites | Major | Fatal |
@@ -143,6 +202,8 @@ Showing that Taylor Lake/McKay Creek has produced incidents in **2020, 2022 and
 ## 7. Sources
 
 **Primary data**
+- Warning-signal records: `data/signals.json` (each entry carries its own source
+  links — news reports, FWC, park/HOA pages and public social posts).
 - iNaturalist API — observations of *Alligator mississippiensis* (taxon 26159) and
   *Crocodylus acutus* (26085), 2010–2026, API v1.
 - FWC, *Alligator Bites on People in Florida* (updated Feb 2026):

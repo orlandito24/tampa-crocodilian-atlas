@@ -162,6 +162,21 @@ code{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
 /* ---------- map ---------- */
 #map{flex:1;height:100%;background:#050a0e;position:relative}
 .leaflet-container{background:#050a0e;font-family:inherit}
+.signal-pin{display:block;width:13px;height:13px;border:2px solid #06110f;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.signal-pin.sign{background:#ffb648;border-radius:2px}
+.signal-pin.advisory{background:#ff8a3d;border-radius:2px;transform:rotate(45deg)}
+.signal-pin.removal{background:#c084fc;border-radius:50%}
+.signal-pin.social{background:#46e0bd;border-radius:50% 50% 50% 3px}
+.sig-dot{width:7px;height:7px;border-radius:50%;margin-top:4px;flex:0 0 7px}
+.sig-dot.sign{background:#ffb648;border-radius:2px}
+.sig-dot.advisory{background:#ff8a3d;border-radius:2px;transform:rotate(45deg)}
+.sig-dot.removal{background:#c084fc;border-radius:50%}
+.sig-dot.social{background:#46e0bd;border-radius:50% 50% 50% 2px}
+.sig-key{display:flex;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:9px;color:var(--dim-2);margin:0 0 6px 3px;text-transform:uppercase;letter-spacing:.06em}
+.sig-key span{display:flex;align-items:center;gap:5px}
+.sig-key .sig-dot{margin-top:0}
+.ico.signal{background:rgba(255,182,72,.18);border:1px solid #ffb648;border-radius:2px}
+
 .leaflet-heatmap-layer{transition:opacity .24s ease}
 .leaflet-heatmap-layer.heat-hidden{opacity:0!important;transition:none}
 

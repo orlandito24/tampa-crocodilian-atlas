@@ -150,7 +150,8 @@
   var zoneLayer = L.layerGroup().addTo(map);
   var incLayer = L.layerGroup().addTo(map);
   var crocLayer = L.layerGroup().addTo(map);
-  window.ATLAS_LAYERS = { zones: zoneLayer, incidents: incLayer, crocs: crocLayer };
+  var signalLayer = L.layerGroup().addTo(map);
+  window.ATLAS_LAYERS = { zones: zoneLayer, incidents: incLayer, crocs: crocLayer, signals: signalLayer };
   var incidentById = {};
   D.incidents.forEach(function (i) { incidentById[i.id] = i; });
 
@@ -274,6 +275,67 @@
     });
   }
 
+  /* ------------------------------------------------------ signals layer */
+  var SIGNAL_LABEL = {
+    sign: "WARNING SIGN",
+    advisory: "OFFICIAL ADVISORY",
+    removal: "GATOR REMOVED",
+    social: "PUBLIC REPORT"
+  };
+
+  function signalIcon(t) {
+    return L.divIcon({
+      className: "signal-pin " + t,
+      html: "",
+      iconSize: [13, 13],
+      iconAnchor: [6, 6]
+    });
+  }
+
+  function signalPopup(g) {
+    var src = g.sources.map(function (x) {
+      return '<a href="' + x.url + '" target="_blank" rel="noopener">' + esc(x.title) + "</a>";
+    }).join("");
+    return (
+      '<div class="pop-kicker">' + (SIGNAL_LABEL[g.type] || "SIGNAL") + " · " + esc(g.confidence) +
+        " confidence</div>" +
+      '<h3 class="pop-title">' + esc(g.title) + "</h3>" +
+      '<div class="pop-loc">' + esc(g.place) + " · " + niceDate(g.date) + "</div>" +
+      '<div class="pop-body">' + esc(g.summary) + "</div>" +
+      '<div class="pop-src">' + src + "</div>"
+    );
+  }
+
+  function drawSignals() {
+    signalLayer.clearLayers();
+    D.signals.forEach(function (g) {
+      L.marker([g.lat, g.lon], {
+        icon: signalIcon(g.type),
+        zIndexOffset: 500,
+        riseOnHover: true
+      })
+        .bindPopup(signalPopup(g), { maxWidth: 320 })
+        .bindTooltip((SIGNAL_LABEL[g.type] || g.type) + " — " + g.place, { direction: "top", offset: [0, -6] })
+        .addTo(signalLayer);
+    });
+  }
+
+  function openSignalPopup(g) {
+    var opened = false;
+    if (map.hasLayer(signalLayer)) {
+      signalLayer.eachLayer(function (l) {
+        var ll = l.getLatLng && l.getLatLng();
+        if (ll && Math.abs(ll.lat - g.lat) < 1e-6 && Math.abs(ll.lng - g.lon) < 1e-6) {
+          l.openPopup();
+          opened = true;
+        }
+      });
+    }
+    if (!opened) {
+      L.popup({ maxWidth: 320 }).setLatLng([g.lat, g.lon]).setContent(signalPopup(g)).openOn(map);
+    }
+  }
+
   /* ------------------------------------------------------------- lists */
   var zoneList = document.getElementById("zoneList");
   var visibleZones = 10;
@@ -354,6 +416,29 @@
         });
         incidentList.appendChild(li);
       });
+  }
+
+  var signalList = document.getElementById("signalList");
+  function renderSignals() {
+    if (!signalList) return;
+    signalList.innerHTML = "";
+    D.signals.slice().sort(function (a, b) { return b.date.localeCompare(a.date); })
+      .forEach(function (g) {
+        var li = document.createElement("li");
+        li.className = "inc signal-row";
+        li.innerHTML =
+          '<span class="sig-dot ' + g.type + '"></span>' +
+          "<div><b>" + esc(g.title) + "</b><small>" + esc(g.place) + " · " +
+          (SIGNAL_LABEL[g.type] || g.type).toLowerCase() + "</small></div>" +
+          '<span class="yr">' + g.date.slice(0, 4) + "</span>";
+        li.addEventListener("click", function () {
+          flyToView([g.lat, g.lon], 14, { duration: 0.9 });
+          setTimeout(function () { openSignalPopup(g); }, 1000);
+        });
+        signalList.appendChild(li);
+      });
+    var c = document.getElementById("signalCount");
+    if (c) c.textContent = D.signals.length + " records";
   }
 
   /* ------------------------------------------------------ year filter */
@@ -439,6 +524,13 @@
       lat: i.lat, lon: i.lon, zoom: 13, incident: i
     });
   });
+  D.signals.forEach(function (g) {
+    LOCAL.push({
+      kind: "signal", title: g.title,
+      sub: g.place + " · " + (SIGNAL_LABEL[g.type] || g.type),
+      lat: g.lat, lon: g.lon, zoom: 14, signal: g
+    });
+  });
 
   function localMatches(q) {
     q = q.toLowerCase();
@@ -519,6 +611,9 @@
     } else if (o.kind === "incident") {
       flyToView([o.lat, o.lon], o.zoom, { duration: 1.0 });
       setTimeout(function () { openIncidentPopup(o.incident); }, 1050);
+    } else if (o.kind === "signal") {
+      flyToView([o.lat, o.lon], o.zoom, { duration: 1.0 });
+      setTimeout(function () { openSignalPopup(o.signal); }, 1050);
     } else {
       if (o.extent && o.extent.length === 4) {
         var b = L.latLngBounds([[o.extent[3], o.extent[0]], [o.extent[1], o.extent[2]]]);
@@ -719,6 +814,20 @@
       mc.appendChild(b);
     });
 
+    var byType = { sign: 0, advisory: 0, removal: 0, social: 0 };
+    D.signals.forEach(function (g) { byType[g.type] = (byType[g.type] || 0) + 1; });
+    var srows = [
+      ["Official warnings", byType.sign + byType.advisory, "#ffb648"],
+      ["Nuisance removals", byType.removal, "#c084fc"],
+      ["Public reports", byType.social, "#46e0bd"]
+    ];
+    var smax = Math.max.apply(null, srows.map(function (r) { return r[1]; }));
+    document.getElementById("signalChart").innerHTML = srows.map(function (r) {
+      return '<div class="hbar"><span>' + r[0] + '</span><div class="t"><i style="width:' +
+        ((r[1] / smax) * 100) + "%;background:linear-gradient(90deg," + r[2] + "66," + r[2] + ')"></i></div><b>' +
+        r[1] + "</b></div>";
+    }).join("");
+
     metricZones();
   }
 
@@ -728,7 +837,8 @@
   document.querySelectorAll("[data-layer]").forEach(function (input) {
     input.addEventListener("change", function () {
       var name = input.dataset.layer;
-      var target = name === "heat" ? heat : name === "zones" ? zoneLayer : name === "incidents" ? incLayer : crocLayer;
+      var target = name === "heat" ? heat : name === "zones" ? zoneLayer :
+        name === "incidents" ? incLayer : name === "signals" ? signalLayer : crocLayer;
       if (!target) return;
       if (input.checked) target.addTo(map); else map.removeLayer(target);
       if (name === "heat" && input.checked && heat) heat.addTo(map);
@@ -754,6 +864,8 @@
   drawZones();
   drawIncidents();
   drawCrocs();
+  drawSignals();
+  renderSignals();
   renderZones();
   renderIncidents();
   renderMetrics();
