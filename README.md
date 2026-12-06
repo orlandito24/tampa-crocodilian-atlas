@@ -4,6 +4,8 @@ An evidence-based map of where American alligators — and the occasional Americ
 crocodile — have been reported around Tampa Bay, and where people have actually
 been attacked. Built to answer one question: **which waters should I stay out of?**
 
+**Live map:** https://orlandito24.github.io/tampa-crocodilian-atlas/
+
 ![Tampa Bay crocodilian heat map](atlas-tampa-sightings.png)
 
 ## What's in here
