@@ -18,7 +18,7 @@ been attacked. Built to answer one question: **which waters should I stay out of
 | `data/incidents.json` | 26 curated incidents (19 since 2021 + 7 earlier), fully sourced |
 | `data/incidents.csv` | Flat export of the incident table |
 | `data/analysis.json` | Aggregates: counts by year/month, top places, top 1 km cells |
-| `scripts/` | Reproducible pipeline: fetch → analyse → build → render |
+| `scripts/` | Reproducible pipeline: fetch → analyse → build → render, plus UI tests |
 | `research/notes.md` | Full findings, incident-by-incident detail, sources, caveats |
 
 ## Open the map
@@ -121,3 +121,22 @@ careful, not a probability of being bitten.
 
 Data: iNaturalist contributors (CC-licensed observations) · Florida Fish and
 Wildlife Conservation Commission · local press. Basemap © Esri / OpenStreetMap.
+
+## Tests
+
+`scripts/qa.py` drives the real interface in headless Firefox through
+geckodriver: 50 assertions covering boot, click-to-zoom, year filtering, the
+metrics charts, search (including keyboard and no-result cases), every layer
+toggle, satellite mode, responsive layout and the heat layer's behaviour during
+animated flights. It then runs a chaos monkey of randomised interactions and
+fails on any uncaught JS error or broken invariant.
+
+```bash
+python3 scripts/qa.py --chaos 120                # file:// build
+python3 scripts/qa.py --url http://localhost:8765/ --seed 42
+```
+
+The map flies with `flyTo`, which changes zoom without a `zoomanim` event, so
+leaflet.heat cannot rescale its canvas mid-flight. The heat layer now fades out
+for the duration of a programmatic flight and redraws at the destination,
+instead of showing a frozen overlay while the basemap moves.

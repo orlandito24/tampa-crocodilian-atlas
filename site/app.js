@@ -38,6 +38,8 @@
 
   L.control.zoom({ position: "bottomright" }).addTo(map);
 
+  map.on("resize", function () { if (heat && map.hasLayer(heat)) heat._reset(); });
+
   map.createPane("maplabels");
   map.getPane("maplabels").style.zIndex = 450;
 
@@ -115,13 +117,40 @@
       gradient: GRADIENT
     });
     if (document.querySelector('[data-layer="heat"]').checked) heat.addTo(map);
+    if (flying) hideHeat();
     updateBadge();
+  }
+
+  /* Programmatic flyTo changes zoom without a zoomanim event, so leaflet.heat
+     cannot rescale its canvas mid-flight. Fade it out for the duration and
+     redraw at the destination instead of showing a frozen overlay. */
+  var flyToken = 0, flying = false;
+  function hideHeat() {
+    if (heat && heat._canvas) heat._canvas.classList.add("heat-hidden");
+  }
+  function showHeat() {
+    if (heat && heat._canvas) heat._canvas.classList.remove("heat-hidden");
+  }
+  function flyToView(target, zoom, opts) {
+    var token = ++flyToken;
+    flying = true;
+    hideHeat();
+    var finish = function () {
+      if (token !== flyToken) return;
+      flying = false;
+      showHeat();
+    };
+    map.once("moveend", finish);
+    setTimeout(finish, (opts && opts.duration ? opts.duration : 1) * 1000 + 1400);
+    if (target instanceof L.LatLngBounds) map.flyToBounds(target, opts || {});
+    else map.flyTo(target, zoom, opts || {});
   }
 
   /* ------------------------------------------------------- zones layer */
   var zoneLayer = L.layerGroup().addTo(map);
   var incLayer = L.layerGroup().addTo(map);
   var crocLayer = L.layerGroup().addTo(map);
+  window.ATLAS_LAYERS = { zones: zoneLayer, incidents: incLayer, crocs: crocLayer };
   var incidentById = {};
   D.incidents.forEach(function (i) { incidentById[i.id] = i; });
 
@@ -271,7 +300,7 @@
       li.addEventListener("click", function () {
         document.querySelectorAll(".zone.active").forEach(function (e) { e.classList.remove("active"); });
         li.classList.add("active");
-        map.flyTo([z.lat, z.lon], z.radius_km > 6 ? 10 : 12, { duration: 0.9 });
+        flyToView([z.lat, z.lon], z.radius_km > 6 ? 10 : 12, { duration: 0.9 });
         var layer = null;
         zoneLayer.eachLayer(function (l) {
           if (l.getLatLng && Math.abs(l.getLatLng().lat - z.lat) < 1e-6 &&
@@ -315,7 +344,7 @@
           "<div><b>" + esc(i.name) + "</b><small>" + esc(i.location) + " · " + esc(i.county) + "</small></div>" +
           '<span class="yr">' + i.date.slice(0, 4) + "</span>";
         li.addEventListener("click", function () {
-          map.flyTo([i.lat, i.lon], 13, { duration: 0.9 });
+          flyToView([i.lat, i.lon], 13, { duration: 0.9 });
           setTimeout(function () {
             incLayer.eachLayer(function (l) {
               var ll = l.getLatLng();
@@ -448,16 +477,34 @@
   }
 
   function openZonePopup(z) {
-    zoneLayer.eachLayer(function (l) {
-      var ll = l.getLatLng && l.getLatLng();
-      if (ll && Math.abs(ll.lat - z.lat) < 1e-6 && Math.abs(ll.lng - z.lon) < 1e-6) l.openPopup();
-    });
+    var opened = false;
+    if (map.hasLayer(zoneLayer)) {
+      zoneLayer.eachLayer(function (l) {
+        var ll = l.getLatLng && l.getLatLng();
+        if (ll && Math.abs(ll.lat - z.lat) < 1e-6 && Math.abs(ll.lng - z.lon) < 1e-6) {
+          l.openPopup();
+          opened = true;
+        }
+      });
+    }
+    if (!opened) {
+      L.popup({ maxWidth: 320 }).setLatLng([z.lat, z.lon]).setContent(zonePopup(z)).openOn(map);
+    }
   }
   function openIncidentPopup(i) {
-    incLayer.eachLayer(function (l) {
-      var ll = l.getLatLng();
-      if (Math.abs(ll.lat - i.lat) < 1e-6 && Math.abs(ll.lng - i.lon) < 1e-6) l.openPopup();
-    });
+    var opened = false;
+    if (map.hasLayer(incLayer)) {
+      incLayer.eachLayer(function (l) {
+        var ll = l.getLatLng();
+        if (Math.abs(ll.lat - i.lat) < 1e-6 && Math.abs(ll.lng - i.lon) < 1e-6) {
+          l.openPopup();
+          opened = true;
+        }
+      });
+    }
+    if (!opened) {
+      L.popup({ maxWidth: 320 }).setLatLng([i.lat, i.lon]).setContent(incPopup(i)).openOn(map);
+    }
   }
 
   function choose(o) {
@@ -467,17 +514,17 @@
     selIdx = -1;
 
     if (o.kind === "zone") {
-      map.flyTo([o.lat, o.lon], o.zoom, { duration: 1.0 });
+      flyToView([o.lat, o.lon], o.zoom, { duration: 1.0 });
       setTimeout(function () { openZonePopup(o.zone); }, 1050);
     } else if (o.kind === "incident") {
-      map.flyTo([o.lat, o.lon], o.zoom, { duration: 1.0 });
+      flyToView([o.lat, o.lon], o.zoom, { duration: 1.0 });
       setTimeout(function () { openIncidentPopup(o.incident); }, 1050);
     } else {
       if (o.extent && o.extent.length === 4) {
         var b = L.latLngBounds([[o.extent[3], o.extent[0]], [o.extent[1], o.extent[2]]]);
-        map.flyToBounds(b, { padding: [50, 50], maxZoom: 15, duration: 1.0 });
+        flyToView(b, null, { padding: [50, 50], maxZoom: 15, duration: 1.0 });
       } else {
-        map.flyTo([o.lat, o.lon], ZOOM_BY_TYPE[o.type] || 13, { duration: 1.0 });
+        flyToView([o.lat, o.lon], ZOOM_BY_TYPE[o.type] || 13, { duration: 1.0 });
       }
       if (placeMarker) map.removeLayer(placeMarker);
       placeMarker = L.circleMarker([o.lat, o.lon], {
@@ -584,7 +631,7 @@
         '<div class="zone-meta">' + fmt.format(z.obs) + " sightings · " +
         (z.fatal ? z.fatal + " fatal · " : "") + esc(z.area) + "</div>";
       li.addEventListener("click", function () {
-        map.flyTo([z.lat, z.lon], z.radius_km > 6 ? 10 : 12, { duration: 0.9 });
+        flyToView([z.lat, z.lon], z.radius_km > 6 ? 10 : 12, { duration: 0.9 });
         setTimeout(function () { openZonePopup(z); }, 950);
       });
       ol.appendChild(li);
@@ -699,7 +746,7 @@
     });
   });
   document.getElementById("reset").addEventListener("click", function () {
-    map.flyTo(HOME.center, HOME.zoom, { duration: 0.8 });
+    flyToView(HOME.center, HOME.zoom, { duration: 0.8 });
   });
 
   /* ------------------------------------------------------------ boot */

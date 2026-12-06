@@ -162,6 +162,8 @@ code{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
 /* ---------- map ---------- */
 #map{flex:1;height:100%;background:#050a0e;position:relative}
 .leaflet-container{background:#050a0e;font-family:inherit}
+.leaflet-heatmap-layer{transition:opacity .24s ease}
+.leaflet-heatmap-layer.heat-hidden{opacity:0!important;transition:none}
 
 .leaflet-control-attribution{
   background:rgba(6,11,16,.72)!important;color:#5f7382!important;font-size:9.5px!important;
