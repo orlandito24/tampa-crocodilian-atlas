@@ -12,7 +12,7 @@ been attacked. Built to answer one question: **which waters should I stay out of
 
 | Path | What it is |
 |---|---|
-| `site/index.html` | Interactive map (heat layer, risk zones, attack markers, year filter) |
+| `site/index.html` | Interactive map: place search, heat layer, risk zones, attack markers, year filter, metrics tab |
 | `atlas-tampa-sightings.png` | High-resolution static poster of the same data |
 | `data/observations.json` | 8,837 raw geotagged iNaturalist records, 2010–2026 |
 | `data/incidents.json` | 26 curated incidents (19 since 2021 + 7 earlier), fully sourced |
@@ -32,6 +32,16 @@ python3 -m http.server 8000
 Opening `site/index.html` directly in a browser also works — no build step.
 The map needs an internet connection for basemap tiles; the heat and incidents
 are all local.
+
+**Using it**
+
+- **Search** any town, park or address in the bar at the top — results combine the
+  built-in risk zones and incident sites with OpenStreetMap geocoding, and selecting
+  one zooms the map there.
+- **Explore** tab: filter by year, toggle layers, click a risk zone or incident to
+  fly to it.
+- **Metrics** tab: sightings and attacks by year (click a year bar to filter the
+  map), outcomes, attacks by county, seasonality and the zone ranking.
 
 ## How the map is made
 

@@ -348,26 +348,334 @@
     statsEl.firstElementChild.firstElementChild.textContent = fmt.format(n);
   }
 
+  function setYear(v) {
+    year = v;
+    yearChips.querySelectorAll(".chip").forEach(function (c) {
+      var on = +c.dataset.year === v;
+      c.classList.toggle("on", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    drawHeat();
+    document.querySelectorAll("#yearChart .bar").forEach(function (b) {
+      b.classList.toggle("on", +b.dataset.year === v);
+    });
+  }
+
   function chip(label, value) {
     var b = document.createElement("button");
     b.className = "chip" + (value === year ? " on" : "");
     b.textContent = label;
     b.setAttribute("aria-pressed", value === year ? "true" : "false");
-    b.addEventListener("click", function () {
-      year = value;
-      yearChips.querySelectorAll(".chip").forEach(function (c) {
-        var on = +c.dataset.year === value;
-        c.classList.toggle("on", on);
-        c.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      drawHeat();
-    });
+    b.addEventListener("click", function () { setYear(value); });
     b.dataset.year = value;
     return b;
   }
   yearChips.appendChild(chip("All", 0));
   years.forEach(function (y) { yearChips.appendChild(chip(String(y), y)); });
   yearChips.appendChild(chip("2010–20", -1));
+
+  /* -------------------------------------------------------------- tabs */
+  function showView(name) {
+    document.querySelectorAll(".tab").forEach(function (t) {
+      var on = t.dataset.view === name;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.getElementById("view-explore").hidden = name !== "explore";
+    document.getElementById("view-metrics").hidden = name !== "metrics";
+    document.querySelector(".panel-body").scrollTop = 0;
+  }
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () { showView(t.dataset.view); });
+  });
+
+  /* ------------------------------------------------------------ search */
+  var qEl = document.getElementById("q");
+  var resEl = document.getElementById("results");
+  var clearEl = document.getElementById("clearQ");
+  var placeMarker = null;
+  var suggestions = [], selIdx = -1, seq = 0, timer = null, controller = null;
+
+  var LOCAL = [];
+  D.zones.forEach(function (z) {
+    LOCAL.push({
+      kind: "zone", title: z.name, sub: z.area + " · risk " + Math.round(z.score),
+      lat: z.lat, lon: z.lon, zoom: z.radius_km > 6 ? 10 : 12, zone: z
+    });
+  });
+  D.incidents.forEach(function (i) {
+    LOCAL.push({
+      kind: "incident", title: i.name,
+      sub: i.location + " · " + niceDate(i.date),
+      lat: i.lat, lon: i.lon, zoom: 13, incident: i
+    });
+  });
+
+  function localMatches(q) {
+    q = q.toLowerCase();
+    return LOCAL.filter(function (o) {
+      return (o.title + " " + o.sub).toLowerCase().indexOf(q) >= 0;
+    }).slice(0, 4);
+  }
+
+  var ZOOM_BY_TYPE = {
+    country: 5, state: 7, region: 8, county: 10, city: 11, town: 12, village: 13,
+    municipality: 12, suburb: 13, borough: 12, neighbourhood: 14, quarter: 14,
+    residential: 14, locality: 12, park: 14, garden: 14, water: 12, bay: 12,
+    river: 13, road: 14, house: 16, address: 16
+  };
+
+  function renderResults() {
+    if (!suggestions.length) { resEl.hidden = true; resEl.innerHTML = ""; return; }
+    resEl.innerHTML = "";
+    suggestions.forEach(function (o, idx) {
+      var d = document.createElement("div");
+      d.className = "result" + (idx === selIdx ? " sel" : "");
+      d.setAttribute("role", "option");
+      d.innerHTML =
+        '<span class="ico ' + o.kind + '"></span>' +
+        "<div><b>" + esc(o.title) + "</b><small>" + esc(o.sub) + "</small></div>";
+      d.addEventListener("mousedown", function (e) { e.preventDefault(); choose(o); });
+      d.addEventListener("mouseenter", function () {
+        selIdx = idx;
+        resEl.querySelectorAll(".result").forEach(function (r, k) {
+          r.classList.toggle("sel", k === idx);
+        });
+      });
+      resEl.appendChild(d);
+    });
+    resEl.hidden = false;
+  }
+
+  function openZonePopup(z) {
+    zoneLayer.eachLayer(function (l) {
+      var ll = l.getLatLng && l.getLatLng();
+      if (ll && Math.abs(ll.lat - z.lat) < 1e-6 && Math.abs(ll.lng - z.lon) < 1e-6) l.openPopup();
+    });
+  }
+  function openIncidentPopup(i) {
+    incLayer.eachLayer(function (l) {
+      var ll = l.getLatLng();
+      if (Math.abs(ll.lat - i.lat) < 1e-6 && Math.abs(ll.lng - i.lon) < 1e-6) l.openPopup();
+    });
+  }
+
+  function choose(o) {
+    qEl.value = o.title;
+    clearEl.classList.add("show");
+    resEl.hidden = true;
+    selIdx = -1;
+
+    if (o.kind === "zone") {
+      map.flyTo([o.lat, o.lon], o.zoom, { duration: 1.0 });
+      setTimeout(function () { openZonePopup(o.zone); }, 1050);
+    } else if (o.kind === "incident") {
+      map.flyTo([o.lat, o.lon], o.zoom, { duration: 1.0 });
+      setTimeout(function () { openIncidentPopup(o.incident); }, 1050);
+    } else {
+      if (o.extent && o.extent.length === 4) {
+        var b = L.latLngBounds([[o.extent[3], o.extent[0]], [o.extent[1], o.extent[2]]]);
+        map.flyToBounds(b, { padding: [50, 50], maxZoom: 15, duration: 1.0 });
+      } else {
+        map.flyTo([o.lat, o.lon], ZOOM_BY_TYPE[o.type] || 13, { duration: 1.0 });
+      }
+      if (placeMarker) map.removeLayer(placeMarker);
+      placeMarker = L.circleMarker([o.lat, o.lon], {
+        radius: 7, color: "#0a1219", weight: 2, fillColor: "#46e0bd", fillOpacity: 1
+      }).addTo(map);
+      placeMarker.bindPopup(
+        '<div class="pop-kicker">Search result</div><h3 class="pop-title">' + esc(o.title) +
+        '</h3><div class="pop-loc">' + esc(o.sub) + "</div>"
+      ).openPopup();
+    }
+    qEl.blur();
+  }
+
+  function runSearch() {
+    var q = qEl.value.trim();
+    selIdx = -1;
+    if (q.length < 2) { suggestions = []; renderResults(); return; }
+
+    var loc = localMatches(q);
+    suggestions = loc.slice();
+    renderResults();
+
+    if (controller) controller.abort();
+    controller = new AbortController();
+    var mine = ++seq;
+    var url = "https://photon.komoot.io/api/?q=" + encodeURIComponent(q) +
+      "&limit=6&lang=en&lat=27.88&lon=-82.52";
+
+    fetch(url, { signal: controller.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (mine !== seq) return;
+        var places = (data.features || []).map(function (f) {
+          var p = f.properties || {};
+          if (p.countrycode && p.countrycode !== "US") return null;
+          var sub = [p.city || p.county, p.state].filter(Boolean).join(", ");
+          return {
+            kind: "place",
+            title: p.name || p.street || p.city || "Place",
+            sub: sub || p.country || "",
+            lat: f.geometry.coordinates[1],
+            lon: f.geometry.coordinates[0],
+            extent: p.extent,
+            type: p.osm_value || p.type || ""
+          };
+        }).filter(Boolean).slice(0, 5);
+        suggestions = loc.concat(places);
+        renderResults();
+      })
+      .catch(function () { /* offline: local results already shown */ });
+  }
+
+  qEl.addEventListener("input", function () {
+    clearEl.classList.toggle("show", qEl.value.length > 0);
+    clearTimeout(timer);
+    timer = setTimeout(runSearch, 320);
+  });
+  qEl.addEventListener("focus", function () {
+    if (suggestions.length) renderResults();
+  });
+  qEl.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      selIdx = Math.min(suggestions.length - 1, selIdx + 1);
+      renderResults();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      selIdx = Math.max(0, selIdx - 1);
+      renderResults();
+    } else if (e.key === "Enter") {
+      if (suggestions.length) { e.preventDefault(); choose(suggestions[selIdx < 0 ? 0 : selIdx]); }
+    } else if (e.key === "Escape") {
+      resEl.hidden = true;
+      qEl.blur();
+    }
+  });
+  clearEl.addEventListener("click", function () {
+    qEl.value = "";
+    clearEl.classList.remove("show");
+    suggestions = [];
+    renderResults();
+    qEl.focus();
+  });
+  document.addEventListener("click", function (e) {
+    if (!document.getElementById("search").contains(e.target)) resEl.hidden = true;
+  });
+
+  /* ----------------------------------------------------------- metrics */
+  function mcard(n, label, cls) {
+    return '<div class="metric ' + (cls || "") + '"><b>' + n + "</b><span>" + label + "</span></div>";
+  }
+
+  function metricZones() {
+    var ol = document.getElementById("metricZones");
+    ol.innerHTML = "";
+    D.zones.slice(0, 8).forEach(function (z, idx) {
+      var li = document.createElement("li");
+      li.className = "zone";
+      li.dataset.level = z.level;
+      li.innerHTML =
+        '<div class="zone-top"><span class="rank">' + String(idx + 1).padStart(2, "0") + "</span>" +
+        "<h3>" + esc(z.name) + '</h3><span class="score">' + Math.round(z.score) + "</span></div>" +
+        '<div class="bar"><i style="width:' + Math.max(4, z.score) + '%"></i></div>' +
+        '<div class="zone-meta">' + fmt.format(z.obs) + " sightings · " +
+        (z.fatal ? z.fatal + " fatal · " : "") + esc(z.area) + "</div>";
+      li.addEventListener("click", function () {
+        map.flyTo([z.lat, z.lon], z.radius_km > 6 ? 10 : 12, { duration: 0.9 });
+        setTimeout(function () { openZonePopup(z); }, 950);
+      });
+      ol.appendChild(li);
+    });
+  }
+
+  function renderMetrics() {
+    var m = D.meta;
+    document.getElementById("metricCards").innerHTML =
+      mcard(fmt.format(m.obs_total), "sightings 2010–26") +
+      mcard(m.incidents, "attacks 2021–26") +
+      mcard(m.fatal, "deaths", "danger") +
+      mcard(m.major, "serious injuries");
+
+    var years = Object.keys(D.by_year).map(Number).sort(function (a, b) { return a - b; });
+    var ymax = Math.max.apply(null, years.map(function (y) { return D.by_year[y]; }));
+    var yc = document.getElementById("yearChart");
+    yc.innerHTML = "";
+    years.forEach(function (y) {
+      var v = D.by_year[y] || 0;
+      var b = document.createElement("div");
+      b.className = "bar";
+      b.dataset.year = y;
+      b.title = y + ": " + fmt.format(v) + " sightings";
+      b.innerHTML = "<em>" + v + '</em><i style="height:' + Math.max(2, (v / ymax) * 100) +
+        '%"></i><span>' + (y % 2 === 0 ? String(y).slice(2) : "") + "</span>";
+      b.addEventListener("click", function () { setYear(y); showView("explore"); });
+      yc.appendChild(b);
+    });
+
+    var ay = {};
+    D.incidents.filter(function (i) { return i.era === "recent"; }).forEach(function (i) {
+      var y = +i.date.slice(0, 4);
+      ay[y] = (ay[y] || 0) + 1;
+    });
+    var amax = Math.max.apply(null, Object.keys(ay).map(function (k) { return ay[k]; }));
+    var ac = document.getElementById("attackChart");
+    ac.innerHTML = "";
+    [2021, 2022, 2023, 2024, 2025, 2026].forEach(function (y) {
+      var v = ay[y] || 0;
+      var b = document.createElement("div");
+      b.className = "bar";
+      b.title = y + ": " + v + " attacks";
+      b.innerHTML = "<em>" + v + '</em><i style="height:' + Math.max(2, (v / amax) * 100) +
+        '%;background:linear-gradient(180deg,#ff8a7a,#7a1f1f)"></i><span>' + y + "</span>";
+      ac.appendChild(b);
+    });
+
+    var f = m.fatal, mj = m.major, mi = Math.max(0, m.incidents - f - mj);
+    var tot = f + mj + mi;
+    var a = (f / tot) * 100, b2 = ((f + mj) / tot) * 100;
+    document.getElementById("donut").style.background =
+      "conic-gradient(#ff4d4d 0 " + a + "%, #ffb648 " + a + "% " + b2 + "%, #ffd60a " + b2 + "% 100%)";
+    document.getElementById("donutTotal").innerHTML = tot + "<small>ATTACKS</small>";
+    document.getElementById("donutLegend").innerHTML =
+      '<li><i style="background:#ff4d4d"></i>fatal<b>' + f + "</b></li>" +
+      '<li><i style="background:#ffb648"></i>serious<b>' + mj + "</b></li>" +
+      '<li><i style="background:#ffd60a"></i>minor<b>' + mi + "</b></li>";
+
+    var cc = {};
+    D.incidents.filter(function (i) { return i.era === "recent"; }).forEach(function (i) {
+      cc[i.county] = (cc[i.county] || 0) + 1;
+    });
+    var ckeys = Object.keys(cc).sort(function (x, y) { return cc[y] - cc[x]; });
+    var cmax = cc[ckeys[0]] || 1;
+    document.getElementById("countyChart").innerHTML = ckeys.map(function (k) {
+      return '<div class="hbar"><span>' + esc(k) + '</span><div class="t"><i style="width:' +
+        ((cc[k] / cmax) * 100) + '%"></i></div><b>' + cc[k] + "</b></div>";
+    }).join("");
+
+    var mm = new Array(12).fill(0);
+    D.incidents.filter(function (i) { return i.era === "recent"; }).forEach(function (i) {
+      mm[+i.date.slice(5, 7) - 1]++;
+    });
+    var mmax = Math.max.apply(null, mm);
+    var mc = document.getElementById("monthChart");
+    mc.innerHTML = "";
+    ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"].forEach(function (lbl, idx) {
+      var v = mm[idx];
+      var b = document.createElement("div");
+      b.className = "bar";
+      b.title = v + " attack" + (v === 1 ? "" : "s");
+      b.innerHTML = "<em>" + (v || "") + '</em><i style="height:' + Math.max(2, (v / mmax) * 100) +
+        '%;background:linear-gradient(180deg,#ffb648,#8a5a1c)"></i><span>' + lbl + "</span>";
+      mc.appendChild(b);
+    });
+
+    metricZones();
+  }
+
+
 
   /* ---------------------------------------------------------- toggles */
   document.querySelectorAll("[data-layer]").forEach(function (input) {
@@ -401,7 +709,9 @@
   drawCrocs();
   renderZones();
   renderIncidents();
+  renderMetrics();
   updateBadge();
+  if (location.hash === "#metrics") showView("metrics");
 
   window.ATLAS_MAP = map; // handy for debugging / screenshots
 })();
