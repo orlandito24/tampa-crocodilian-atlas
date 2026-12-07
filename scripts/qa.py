@@ -322,7 +322,19 @@ def main():
         time.sleep(1.2)
         check("satellite layer active",
               d.js("return Object.keys(window.ATLAS_MAP._layers).some(function(k){var l=window.ATLAS_MAP._layers[k]; return l._url && l._url.indexOf('World_Imagery')>=0;});"))
+        time.sleep(2.4)
+        check("satellite shows imagery date",
+              d.js("var e=document.getElementById('imageryDate'); return !e.hidden && /20\\d\\d/.test(e.innerText);"),
+              d.js("return document.getElementById('imageryDate').innerText;"))
+
+        d.js("document.querySelector('.seg button[data-base=sentinel]').click(); return 1;")
+        time.sleep(1.6)
+        check("2025 Sentinel layer active",
+              d.js("return Object.keys(window.ATLAS_MAP._layers).some(function(k){var l=window.ATLAS_MAP._layers[k]; return l._url && l._url.indexOf('s2cloudless')>=0;});"))
+        check("2025 badge shown", "2025" in d.js("return document.getElementById('imageryDate').innerText;"))
+
         d.js("document.querySelector('.seg button[data-base=dark]').click(); return 1;")
+        check("dark hides imagery badge", d.js("return document.getElementById('imageryDate').hidden;"))
         d.js("document.getElementById('reset').click(); return 1;")
         p = settle(d)
         check("reset view", abs(p["zoom"] - 9.5) < 0.01, p)
@@ -334,7 +346,7 @@ def main():
             "var a=[...document.querySelectorAll('.chip')]; a[Math.floor(Math.random()*a.length)].click();",
             "document.querySelectorAll('.tab')[Math.floor(Math.random()*2)].click();",
             "var l=['heat','zones','incidents','croc','signals']; document.querySelector('[data-layer='+l[Math.floor(Math.random()*5)]+']').click();",
-            "document.querySelectorAll('.seg button')[Math.floor(Math.random()*2)].click();",
+            "document.querySelectorAll('.seg button')[Math.floor(Math.random()*3)].click();",
             "document.querySelectorAll('.seg button')[0].click();",
             "document.getElementById('reset').click();",
             "window.ATLAS_MAP.setZoom(window.ATLAS_MAP.getZoom() + (Math.random()<0.5?-1:1));",

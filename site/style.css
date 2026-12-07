@@ -188,7 +188,14 @@ code{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
 .leaflet-bar a{background:#0e1a23!important;color:#c3d1da!important;border-bottom-color:rgba(255,255,255,.08)!important}
 .leaflet-bar a:hover{background:#16242e!important;color:#fff!important}
 
-.mapui{position:fixed;top:14px;right:14px;z-index:600;display:flex;gap:8px;align-items:center}
+.mapui{position:fixed;top:14px;right:14px;z-index:600;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.mapui-row{display:flex;gap:8px;align-items:center}
+.imagery-date{
+  background:rgba(10,18,25,.82);border:1px solid var(--line-2);border-radius:8px;
+  padding:6px 10px;font-family:var(--mono);font-size:10px;color:var(--dim);
+  letter-spacing:.03em;backdrop-filter:blur(10px);white-space:nowrap;
+}
+.imagery-date b{color:#cfe0e9;font-weight:500}
 .seg{display:flex;background:rgba(10,18,25,.82);border:1px solid var(--line-2);border-radius:8px;overflow:hidden;backdrop-filter:blur(10px)}
 .seg button{
   appearance:none;border:0;background:transparent;color:var(--dim);font-size:11px;
@@ -359,6 +366,7 @@ code{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
   .panel-body{overflow:visible;padding:14px 18px 34px}
   .results{max-height:46vh}
   .mapui{position:absolute;top:10px;right:10px}
+  .imagery-date{font-size:9px;padding:5px 8px}
   .year-badge{position:absolute;top:10px;left:10px;font-size:10px;padding:6px 9px}
   .ghost{display:none}
 }

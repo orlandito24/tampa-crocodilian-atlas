@@ -199,9 +199,28 @@ parks where the next interaction is statistically more likely to start.
 - Alligators are most active **dusk to dawn**; FWC attributes most bites to people
   not paying attention near water, or to animals habituated by feeding.
 
+## 6b. Imagery vintages (checked Dec 2026)
+
+Queried from Esri's World Imagery metadata service (the per-release
+`World_Imagery_Metadata_*` MapServer, 30 cm layer):
+
+| Area | Source | Capture date | Resolution |
+|---|---|---|---|
+| Hillsborough (Tampa) | Hillsborough Co orthos | 2023-02-26 | 15 cm |
+| Pinellas (Largo, St. Pete) | Pinellas County 2025 | 2025-01-25 | 8 cm |
+| Pasco (Wesley Chapel) | Pasco County 2023 | 2023-02-26 | 15 cm |
+| Sarasota | Sarasota County 2023 | 2023-01-15 | 15 cm |
+| Hernando (Weeki Wachee) | Hernando County 2023 | 2023-01-08 | 15 cm |
+
+So the satellite view is ~1.9 years old in Pinellas and ~3.8 years old in
+Hillsborough. The atlas shows the date live in the basemap badge. The free
+Sentinel-2 cloudless 2025 mosaic (10 m) is available as a third basemap for a
+fresher regional view.
+
 ## 7. Sources
 
 **Primary data**
+- Basemap metadata: Esri World Imagery metadata service and Wayback config.
 - Warning-signal records: `data/signals.json` (each entry carries its own source
   links — news reports, FWC, park/HOA pages and public social posts).
 - iNaturalist API — observations of *Alligator mississippiensis* (taxon 26159) and

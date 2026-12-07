@@ -71,6 +71,26 @@ so a busy boardwalk cannot dominate) + up to 45 % documented incidents
 (fatal 30, serious 11, minor 5). It is a *relative* ranking of places to be
 careful, not a probability of being bitten.
 
+## Basemaps and how old they are
+
+The three buttons are different things:
+
+- **Dark** — a cartographic (vector-styled) basemap from Esri/HERE, *not* aerial
+  photography. It is refreshed continuously, so roads and labels are current;
+  there is no single "capture date".
+- **Satellite** — Esri World Imagery, a mosaic of county orthophotos. Ages vary
+  by county. As of December 2026: **Pinellas Jan 2025** (8 cm), **Hillsborough
+  Feb 2023** (15 cm), **Pasco Feb 2023**, **Sarasota Jan 2023**, **Hernando Jan
+  2023**. The badge under the buttons queries Esri's imagery metadata for the
+  current view and shows the real capture month and resolution.
+- **2025** — Sentinel-2 cloudless 2025 (10 m/pixel). Free, fresher than the
+  Hillsborough orthos, but coarse: useful for "did this shoreline change?", not
+  for counting animals.
+
+For months-old aerial photography you need a commercial provider (Nearmap,
+Google) or a county imagery service — free imagery over Tampa is typically
+2–4 years old.
+
 ## What the data says
 
 - **7,090** geotagged sightings in the mapped area since 2010; **5,395** of them
