@@ -160,6 +160,8 @@ Wildlife Conservation Commission · local press. Basemap © Esri / OpenStreetMap
 citation links in Safari. The GitHub Actions job **Build unsigned IPA** compiles
 it on a macOS runner and uploads `Atlas-unsigned.ipa`.
 
+**Download:** https://github.com/orlandito24/tampa-crocodilian-atlas/releases/tag/ios-v1.0
+
 - Bundle id: `com.orlandito.tampacrocodilianatlas`
 - Deployment target: iOS 15+
 - The IPA is **unsigned**: iOS will not install it as-is. Re-sign it with your
