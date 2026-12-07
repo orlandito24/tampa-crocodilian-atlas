@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Crocodilian Sighting Atlas — Tampa Bay</title>
 <meta name="description" content="Fifteen years of alligator and crocodile sightings, mapped against documented attacks across Tampa Bay.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("atlas-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -26,13 +27,14 @@
       <div id="results" class="results" role="listbox" hidden></div>
     </div>
 
+  </div>
+
+  <div class="panel-body">
+
     <nav class="tabs" role="tablist" aria-label="Panel views">
       <button class="tab on" data-view="explore" role="tab" aria-selected="true">Explore</button>
       <button class="tab" data-view="metrics" role="tab" aria-selected="false">Metrics</button>
     </nav>
-  </div>
-
-  <div class="panel-body">
 
     <!-- ================= EXPLORE ================= -->
     <section id="view-explore" class="view">
@@ -145,8 +147,8 @@
 <div class="mapui">
   <div class="mapui-row">
     <div class="seg" role="group" aria-label="Base map">
-      <button data-base="dark" class="on">Dark</button>
-      <button data-base="sat" title="Esri World Imagery — county orthos, age varies">Satellite</button>
+      <button data-base="sat" class="on" title="Esri World Imagery — county orthos, age varies">Satellite</button>
+      <button data-base="map" title="Cartographic map — light or dark with the theme">Map</button>
       <button data-base="sentinel" title="Sentinel-2 cloudless 2025 · 10 m resolution">2025</button>
     </div>
     <button id="reset" class="ghost" title="Reset view">Reset view</button>
@@ -154,7 +156,10 @@
   <div id="imageryDate" class="imagery-date" hidden></div>
 </div>
 
-<div id="yearBadge" class="year-badge">2010 — 2026</div>
+<button id="themeToggle" class="theme-toggle" title="Toggle light / dark theme" aria-label="Toggle light or dark theme">
+  <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+  <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"></path></svg>
+</button>
 
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/leaflet-heat.js"></script>

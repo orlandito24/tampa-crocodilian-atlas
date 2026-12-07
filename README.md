@@ -46,6 +46,8 @@ are all local.
 - **Search** any town, park or address in the bar at the top — results combine the
   built-in risk zones and incident sites with OpenStreetMap geocoding, and selecting
   one zooms the map there.
+- **Theme** — the sun/moon button on the map toggles light and dark mode and
+  remembers your choice. The Explore/Metrics tabs scroll with the panel.
 - **Explore** tab: filter by year, toggle layers, click a risk zone, incident or
   warning signal to fly to it.
 - **Metrics** tab: sightings and attacks by year (click a year bar to filter the
@@ -82,11 +84,11 @@ careful, not a probability of being bitten.
 
 The three buttons are different things:
 
-- **Dark** — a cartographic (vector-styled) basemap from Esri/HERE, *not* aerial
-  photography. It is refreshed continuously, so roads and labels are current;
-  there is no single "capture date".
-- **Satellite** — Esri World Imagery, a mosaic of county orthophotos. Ages vary
-  by county. As of December 2026: **Pinellas Jan 2025** (8 cm), **Hillsborough
+- **Satellite** (default) — Esri World Imagery, a mosaic of county orthophotos.
+- **Map** — a cartographic basemap from Esri/HERE, *not* aerial photography,
+  refreshed continuously. It follows the theme: dark canvas in dark mode, the
+  detailed Street map in light mode.
+Satellite imagery ages vary by county. As of December 2026: **Pinellas Jan 2025** (8 cm), **Hillsborough
   Feb 2023** (15 cm), **Pasco Feb 2023**, **Sarasota Jan 2023**, **Hernando Jan
   2023**. The badge under the buttons queries Esri's imagery metadata for the
   current view and shows the real capture month and resolution.

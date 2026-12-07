@@ -188,6 +188,16 @@ def main():
         check("incidents rendered (26)", d.js("return document.querySelectorAll('#incidentList .inc').length;") == 26)
         check("signals rendered (29)", d.js("return document.querySelectorAll('#signalList .inc').length;") == 29)
         check("stats show 7,090", "7,090" in d.js("return document.getElementById('stats').innerText;"))
+        check("satellite is the default basemap",
+              d.js("return Object.keys(window.ATLAS_MAP._layers).some(function(k){var l=window.ATLAS_MAP._layers[k]; return l._url && l._url.indexOf('World_Imagery')>=0;});"))
+        check("tabs live in the scroll area",
+              d.js("return !!document.querySelector('.panel-body .tabs') && !document.querySelector('.panel-head .tabs');"))
+        tabs_before = d.js("return document.querySelector('.tabs').getBoundingClientRect().top;")
+        d.js("document.querySelector('.panel-body').scrollTop = 400; return 1;")
+        time.sleep(0.25)
+        tabs_after = d.js("return document.querySelector('.tabs').getBoundingClientRect().top;")
+        check("tabs scroll with the panel", tabs_after < tabs_before - 40, f"{tabs_before}->{tabs_after}")
+        d.js("document.querySelector('.panel-body').scrollTop = 0; return 1;")
 
         print("\n== click-to-zoom ==")
         ticks0 = d.js("return window.ATLAS_HEAT_TICKS || 0;")
@@ -218,11 +228,12 @@ def main():
         print("\n== year filter ==")
         d.js("document.querySelector('.chip[data-year=\"2022\"]').click(); return 1;")
         time.sleep(0.4)
-        check("badge shows 2022", d.js("return document.getElementById('yearBadge').textContent;") == "2022")
-        check("note shows count", "sightings" in d.js("return document.getElementById('yearNote').textContent;"))
+        check("2022 chip active", d.js("return document.querySelector('.chip.on').textContent;") == "2022")
+        check("note shows 2022 count",
+              str(d.js("return window.ATLAS.by_year['2022'];")) in d.js("return document.getElementById('yearNote').textContent;"))
         d.js("document.querySelector('.chip[data-year=\"0\"]').click(); return 1;")
         time.sleep(0.4)
-        check("all-years chip resets", d.js("return document.getElementById('yearBadge').textContent;").strip() == "2010 — 2026")
+        check("all-years chip resets", d.js("return document.querySelector('.chip.on').textContent;") == "All")
 
         print("\n== metrics ==")
         d.js("document.querySelector('.tab[data-view=metrics]').click(); return 1;")
@@ -275,6 +286,11 @@ def main():
               d.js("return document.querySelectorAll('#results .ico.signal').length;") >= 1)
         d.js("document.querySelector('#results .result').dispatchEvent(new MouseEvent('mousedown',{bubbles:true})); return 1;")
         p = settle(d)
+        for _ in range(12):
+            if p["popups"] >= 1:
+                break
+            time.sleep(0.2)
+            p = probe(d)
         check("sign result zooms + pops", p["zoom"] >= 12 and p["popups"] >= 1, p)
         d.js("document.getElementById('clearQ').click(); return 1;")
 
@@ -371,8 +387,23 @@ def main():
               d.js("return Object.keys(window.ATLAS_MAP._layers).some(function(k){var l=window.ATLAS_MAP._layers[k]; return l._url && l._url.indexOf('s2cloudless')>=0;});"))
         check("2025 badge shown", "2025" in d.js("return document.getElementById('imageryDate').innerText;"))
 
-        d.js("document.querySelector('.seg button[data-base=dark]').click(); return 1;")
-        check("dark hides imagery badge", d.js("return document.getElementById('imageryDate').hidden;"))
+        d.js("document.querySelector('.seg button[data-base=map]').click(); return 1;")
+        time.sleep(0.4)
+        check("map basemap active",
+              d.js("return Object.keys(window.ATLAS_MAP._layers).some(function(k){var l=window.ATLAS_MAP._layers[k]; return l._url && l._url.indexOf('World_Dark_Gray_Base')>=0;});"))
+        check("map hides imagery badge", d.js("return document.getElementById('imageryDate').hidden;"))
+
+        d.js("document.getElementById('themeToggle').click(); return 1;")
+        time.sleep(0.4)
+        check("theme toggles to light",
+              d.js("return document.documentElement.dataset.theme;") == "light")
+        check("light theme swaps to the light basemap",
+              d.js("return Object.keys(window.ATLAS_MAP._layers).some(function(k){var l=window.ATLAS_MAP._layers[k]; return l._url && l._url.indexOf('World_Street_Map')>=0;});"))
+        check("theme persisted", d.js("return localStorage.getItem('atlas-theme');") == "light")
+        d.js("document.getElementById('themeToggle').click(); return 1;")
+        time.sleep(0.4)
+        check("theme toggles back to dark",
+              d.js("return document.documentElement.dataset.theme;") == "dark")
         d.js("document.getElementById('reset').click(); return 1;")
         p = settle(d)
         check("reset view", abs(p["zoom"] - 9.5) < 0.01, p)
@@ -462,7 +493,7 @@ def main():
           ['heat','zones','incidents','croc'].forEach(function(n){
             var i=document.querySelector('[data-layer='+n+']'); if(!i.checked) i.click();
           });
-          document.querySelector('.seg button[data-base=dark]').click();
+          document.querySelector('.seg button[data-base=sat]').click();
           document.querySelector('.chip[data-year="0"]').click();
           document.getElementById('clearQ').click();
           return 1;

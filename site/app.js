@@ -51,6 +51,10 @@
     "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
     { pane: "maplabels", maxNativeZoom: 16, maxZoom: 19 }
   );
+  var light = L.tileLayer(
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    { maxNativeZoom: 19, maxZoom: 19, attribution: "Basemap &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors" }
+  );
   var sat = L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     { maxZoom: 19, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics" }
@@ -60,8 +64,7 @@
     { maxNativeZoom: 17, maxZoom: 18,
       attribution: "Sentinel-2 cloudless 2025 &copy; EOX (modified Copernicus data)" }
   );
-  dark.addTo(map);
-  labels.addTo(map);
+  /* basemap is set by setBase() at boot — satellite by default */
 
   /* Hide the heat canvas for the whole gesture. leaflet.heat can only
      re-project on moveend, and WKWebView/iOS does not always transform the
@@ -488,7 +491,6 @@
 
   /* ------------------------------------------------------ year filter */
   var yearChips = document.getElementById("yearChips");
-  var badge = document.getElementById("yearBadge");
   var note = document.getElementById("yearNote");
   var years = Object.keys(D.by_year).map(Number).filter(function (y) { return y >= 2021; });
   var olderCount = D.points.filter(function (p) { return p[2] <= 2020; }).length;
@@ -501,8 +503,6 @@
 
   function updateBadge() {
     var n = countFor(year);
-    badge.textContent = year === 0 ? "2010 — 2026" : year === -1 ? "2010 — 2020" : String(year);
-    badge.classList.toggle("live", year !== 0);
     note.textContent = fmt.format(n) + " sightings";
     statsEl.firstElementChild.firstElementChild.textContent = fmt.format(n);
   }
@@ -547,6 +547,22 @@
   document.querySelectorAll(".tab").forEach(function (t) {
     t.addEventListener("click", function () { showView(t.dataset.view); });
   });
+
+  /* ------------------------------------------------------------ theme */
+  var THEME_KEY = "atlas-theme";
+  var theme = document.documentElement.dataset.theme || "dark";
+  function applyTheme(t, persist) {
+    theme = t;
+    document.documentElement.dataset.theme = t;
+    if (persist) { try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* private mode */ } }
+    if (currentBase === "map") setBase("map");
+  }
+  var themeToggle = document.getElementById("themeToggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      applyTheme(theme === "dark" ? "light" : "dark", true);
+    });
+  }
 
   /* ------------------------------------------------------------ search */
   var qEl = document.getElementById("q");
@@ -892,15 +908,26 @@
   });
 
   /* --------------------------------------------------------- basemap */
-  var currentBase = "dark";
+  var currentBase = "sat";
   var imageryEl = document.getElementById("imageryDate");
 
   function setBase(kind) {
-    [dark, sat, sentinel].forEach(function (l) { if (map.hasLayer(l)) map.removeLayer(l); });
+    [dark, light, sat, sentinel, labels].forEach(function (l) {
+      if (map.hasLayer(l)) map.removeLayer(l);
+    });
     currentBase = kind;
-    if (kind === "sat") sat.addTo(map);
-    else if (kind === "sentinel") sentinel.addTo(map);
-    else dark.addTo(map);
+    if (kind === "sat") {
+      sat.addTo(map);
+      labels.addTo(map);
+    } else if (kind === "sentinel") {
+      sentinel.addTo(map);
+      labels.addTo(map);
+    } else if (theme === "light") {
+      light.addTo(map);
+    } else {
+      dark.addTo(map);
+      labels.addTo(map);
+    }
     document.querySelectorAll(".seg button").forEach(function (x) {
       x.classList.toggle("on", x.dataset.base === kind);
     });
@@ -997,6 +1024,7 @@
   });
 
   /* ------------------------------------------------------------ boot */
+  setBase("sat");
   drawHeat();
   drawZones();
   drawIncidents();
