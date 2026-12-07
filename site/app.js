@@ -66,8 +66,23 @@
   /* Hide the heat canvas for the whole gesture. leaflet.heat can only
      re-project on moveend, and WKWebView/iOS does not always transform the
      canvas during pinch, so keeping it visible makes it look frozen. */
-  map.on("movestart", function () { moving = true; hideHeat(); });
-  map.on("moveend", function () { moving = false; showHeat(); });
+  /* Pans only translate the pane, so the heat can stay live: redraw it while
+     the gesture runs. Pinch/wheel zooms animate via a canvas transform that
+     WKWebView does not always apply, so those hide and return on zoomend. */
+  var zooming = false;
+  map.on("zoomstart", function () { if (flying) return; zooming = true; hideHeat(); });
+  map.on("zoomend", function () { if (flying) return; zooming = false; showHeat(); });
+  map.on("movestart", function () {
+    if (flying) return;
+    moving = true;
+    startHeatFollow();
+  });
+  map.on("moveend", function () {
+    if (flying) return;
+    moving = false;
+    stopHeatFollow();
+    if (!zooming) showHeat();
+  });
 
   /* -------------------------------------------------------------- stats */
   var totalFatal = D.meta.fatal;
@@ -128,7 +143,7 @@
       gradient: GRADIENT
     });
     if (document.querySelector('[data-layer="heat"]').checked) heat.addTo(map);
-    if (flying || moving) hideHeat();
+    if (moving || flying) startHeatFollow();
     updateBadge();
   }
 
@@ -136,20 +151,39 @@
      cannot rescale its canvas mid-flight. Fade it out for the duration and
      redraw at the destination instead of showing a frozen overlay. */
   var flyToken = 0, flying = false, moving = false;
+  var followTimer = null, heatTicks = 0;
+  window.ATLAS_HEAT_TICKS = 0;
+
   function hideHeat() {
     if (heat && heat._canvas) heat._canvas.classList.add("heat-hidden");
   }
   function showHeat() {
     if (heat && heat._canvas) heat._canvas.classList.remove("heat-hidden");
   }
+
+  /* A reset costs ~10 ms, so during a programmatic flight we re-project the
+     heat ~18x/second and let it travel with the map instead of freezing it. */
+  function startHeatFollow() {
+    if (followTimer) return;
+    followTimer = setInterval(function () {
+      if (!(flying || moving) || !heat || !heat._reset || !map.hasLayer(heat)) return;
+      heat._reset();
+      window.ATLAS_HEAT_TICKS = ++heatTicks;
+    }, 55);
+  }
+  function stopHeatFollow() {
+    if (followTimer) { clearInterval(followTimer); followTimer = null; }
+    if (heat && map.hasLayer(heat) && heat._reset) heat._reset();
+  }
+
   function flyToView(target, zoom, opts) {
     var token = ++flyToken;
     flying = true;
-    hideHeat();
+    startHeatFollow();
     var finish = function () {
       if (token !== flyToken) return;
       flying = false;
-      showHeat();
+      stopHeatFollow();
     };
     map.once("moveend", finish);
     setTimeout(finish, (opts && opts.duration ? opts.duration : 1) * 1000 + 1400);

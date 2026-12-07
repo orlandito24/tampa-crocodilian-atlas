@@ -188,7 +188,7 @@ zip -qry Atlas-unsigned.ipa Payload
 ## Tests
 
 `scripts/qa.py` drives the real interface in headless Firefox through
-geckodriver: 55 assertions covering boot, click-to-zoom, year filtering, the
+geckodriver: 69 assertions covering boot, click-to-zoom, year filtering, the
 metrics charts, search (including keyboard and no-result cases), every layer
 toggle, satellite mode, responsive layout and the heat layer's behaviour during
 animated flights. It then runs a chaos monkey of randomised interactions and
@@ -200,6 +200,7 @@ python3 scripts/qa.py --url http://localhost:8765/ --seed 42
 ```
 
 The map flies with `flyTo`, which changes zoom without a `zoomanim` event, so
-leaflet.heat cannot rescale its canvas mid-flight. The heat layer now fades out
-for the duration of a programmatic flight and redraws at the destination,
-instead of showing a frozen overlay while the basemap moves.
+leaflet.heat's canvas would otherwise freeze. A reset costs about 10 ms, so the
+heat is re-projected ~18×/second during programmatic flights and drag pans and
+travels with the map. Pinch/wheel zoom animations still hide it — WKWebView does
+not reliably transform the canvas — and restore it on `zoomend`.

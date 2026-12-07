@@ -42,9 +42,9 @@ body{
 .panel-body::-webkit-scrollbar{width:8px}
 .panel-body::-webkit-scrollbar-thumb{background:#22313c;border-radius:8px}
 
-.brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.brand h1{font-size:19px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:650}
-.brand .sub{display:block;margin-top:3px;font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim-2)}
+.brand{display:flex;align-items:baseline;gap:9px;margin-bottom:11px}
+.brand h1{font-size:18.5px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:650;white-space:nowrap}
+.brand .sub{margin-left:auto;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2);white-space:nowrap;text-align:right}
 .hero{margin-bottom:22px}
 .eyebrow{
   display:flex;align-items:center;gap:8px;
