@@ -154,6 +154,32 @@ Google) or a county imagery service — free imagery over Tampa is typically
 Data: iNaturalist contributors (CC-licensed observations) · Florida Fish and
 Wildlife Conservation Commission · local press. Basemap © Esri / OpenStreetMap.
 
+## iOS app (unsigned .ipa)
+
+`ios/` contains a WKWebView wrapper that bundles the atlas offline and opens
+citation links in Safari. The GitHub Actions job **Build unsigned IPA** compiles
+it on a macOS runner and uploads `Atlas-unsigned.ipa`.
+
+- Bundle id: `com.orlandito.tampacrocodilianatlas`
+- Deployment target: iOS 15+
+- The IPA is **unsigned**: iOS will not install it as-is. Re-sign it with your
+  own Apple ID using Sideloadly, AltStore or TrollStore (jailbroken/TrollStore-
+  compatible devices only for the latter). A free Apple ID signature expires
+  after 7 days; a paid developer account lasts a year.
+- The app needs a network connection for basemap tiles and place search.
+
+To rebuild locally on a Mac:
+
+```bash
+cd ios
+cp -R ../site Web
+brew install xcodegen && xcodegen generate
+xcodebuild -project Atlas.xcodeproj -target Atlas -configuration Release \
+  -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+mkdir -p Payload && cp -R build/Release-iphoneos/Atlas.app Payload/
+zip -qry Atlas-unsigned.ipa Payload
+```
+
 ## Tests
 
 `scripts/qa.py` drives the real interface in headless Firefox through
