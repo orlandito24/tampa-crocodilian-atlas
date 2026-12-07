@@ -290,6 +290,12 @@ def main():
         p = settle(d)
         check("rapid re-targeting keeps heat in sync", p["heatHidden"] is False, p)
 
+        d.js("window.ATLAS_MAP.panBy([250,0],{animate:true,duration:1}); return 1;")
+        p = probe(d)
+        check("heat hidden while panning", p["heatHidden"] is True, p)
+        p = settle(d)
+        check("heat restored after panning", p["heatHidden"] is False, p)
+
         print("\n== layers ==")
         d.js("document.querySelector('[data-layer=heat]').click(); return 1;")
         time.sleep(0.3)
@@ -395,9 +401,22 @@ def main():
         time.sleep(0.4)
         d._post(f"/session/{d.sid}/window/rect", {"width": 420, "height": 900, "x": 0, "y": 0})
         time.sleep(0.8)
-        check("mobile: map on top", d.js("return document.getElementById('map').getBoundingClientRect().height;") > 300)
-        check("mobile: panel below", d.js("return document.getElementById('panel').getBoundingClientRect().top;") > 300)
+        vh = d.js("return window.innerHeight;")
+        mh = d.js("return document.getElementById('map').getBoundingClientRect().height;")
+        check("mobile: map is the top half", abs(mh - vh / 2) < 4, f"{mh} vs {vh/2}")
+        check("mobile: panel starts at map bottom",
+              abs(d.js("return document.getElementById('panel').getBoundingClientRect().top;") - mh) < 4)
         check("mobile: search visible", d.js("var r=document.getElementById('q').getBoundingClientRect(); return r.width > 200 && r.top >= 0;"))
+        check("mobile: page itself does not scroll",
+              d.js("return document.documentElement.scrollHeight <= window.innerHeight + 2;"))
+        check("mobile: list is scrollable",
+              d.js("return document.querySelector('.panel-body').scrollHeight > document.querySelector('.panel-body').clientHeight + 20;"))
+        d.js("document.querySelector('.panel-body').scrollTop = 260; return 1;")
+        time.sleep(0.3)
+        check("mobile: list scrolls independently",
+              d.js("return document.querySelector('.panel-body').scrollTop;") > 0)
+        check("mobile: map stays fixed while list scrolls",
+              abs(d.js("return document.getElementById('map').getBoundingClientRect().top;")) < 2)
         check("heat canvas resized with viewport",
               abs(d.js("return document.querySelector('.leaflet-heatmap-layer').width;") -
                   d.js("return window.ATLAS_MAP.getSize().x;")) <= 2)

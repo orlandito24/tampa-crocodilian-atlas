@@ -63,6 +63,12 @@
   dark.addTo(map);
   labels.addTo(map);
 
+  /* Hide the heat canvas for the whole gesture. leaflet.heat can only
+     re-project on moveend, and WKWebView/iOS does not always transform the
+     canvas during pinch, so keeping it visible makes it look frozen. */
+  map.on("movestart", function () { moving = true; hideHeat(); });
+  map.on("moveend", function () { moving = false; showHeat(); });
+
   /* -------------------------------------------------------------- stats */
   var totalFatal = D.meta.fatal;
   var totalMajor = D.meta.major;
@@ -122,14 +128,14 @@
       gradient: GRADIENT
     });
     if (document.querySelector('[data-layer="heat"]').checked) heat.addTo(map);
-    if (flying) hideHeat();
+    if (flying || moving) hideHeat();
     updateBadge();
   }
 
   /* Programmatic flyTo changes zoom without a zoomanim event, so leaflet.heat
      cannot rescale its canvas mid-flight. Fade it out for the duration and
      redraw at the destination instead of showing a frozen overlay. */
-  var flyToken = 0, flying = false;
+  var flyToken = 0, flying = false, moving = false;
   function hideHeat() {
     if (heat && heat._canvas) heat._canvas.classList.add("heat-hidden");
   }

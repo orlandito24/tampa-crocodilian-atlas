@@ -359,12 +359,20 @@ code{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
 
 /* ---------- responsive ---------- */
 @media (max-width:880px){
-  body{flex-direction:column;overflow:auto}
-  #map{height:56vh;flex:none;order:1;position:relative}
-  #panel{width:100%;flex:none;height:auto;order:2;border-right:0;border-top:1px solid var(--line)}
-  .panel-head{padding:16px 18px 0}
-  .panel-body{overflow:visible;padding:14px 18px 34px}
-  .results{max-height:46vh}
+  html,body{height:100%;overflow:hidden}
+  body{flex-direction:column}
+  #map{height:50vh;height:50dvh;flex:0 0 50vh;flex-basis:50dvh;order:1;position:relative}
+  #panel{
+    width:100%;flex:1 1 auto;min-height:0;height:auto;order:2;
+    border-right:0;border-top:1px solid var(--line);
+  }
+  .panel-head{padding:14px 16px 0;flex:0 0 auto}
+  .panel-body{
+    flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    padding:14px 16px calc(30px + env(safe-area-inset-bottom));
+  }
+  .results{max-height:42vh;max-height:42dvh}
   .mapui{position:absolute;top:10px;right:10px}
   .imagery-date{font-size:9px;padding:5px 8px}
   .year-badge{position:absolute;top:10px;left:10px;font-size:10px;padding:6px 9px}

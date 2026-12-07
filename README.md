@@ -162,6 +162,9 @@ it on a macOS runner and uploads `Atlas-unsigned.ipa`.
 
 **Download:** https://github.com/orlandito24/tampa-crocodilian-atlas/releases/tag/ios-v1.0
 
+Signing, TestFlight and App Store steps: [`ios/SIGNING.md`](ios/SIGNING.md).
+Privacy policy: https://orlandito24.github.io/tampa-crocodilian-atlas/privacy.html
+
 - Bundle id: `com.orlandito.tampacrocodilianatlas`
 - Deployment target: iOS 15+
 - The IPA is **unsigned**: iOS will not install it as-is. Re-sign it with your
