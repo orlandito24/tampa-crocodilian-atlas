@@ -1,0 +1,24 @@
+/* OpenLayers tuning */
+.ol-viewport { border-radius: 0; }
+.ol-zoom {
+  top: auto; left: auto; right: 14px; bottom: 62px;
+  background: rgba(10,18,25,.82); border: 1px solid var(--line-2);
+  border-radius: 8px; padding: 2px;
+}
+.ol-zoom button {
+  background: transparent; color: #c3d1da; border: 0; width: 26px; height: 26px;
+  font-size: 15px; cursor: pointer; border-radius: 6px;
+}
+.ol-zoom button:hover { background: rgba(255,255,255,.08); color: #fff; }
+.ol-attribution {
+  bottom: 6px; right: 8px; background: rgba(6,11,16,.72) !important;
+  color: #5f7382 !important; font-size: 9px; border-radius: 6px; padding: 2px 6px;
+}
+.ol-attribution a { color: #7f97a5 !important; }
+.ol-attribution button { background: transparent; border: 0; color: #7f97a5; }
+.atlas-popup {
+  background: #0d1820; color: var(--txt); border: 1px solid var(--line-2);
+  border-radius: 11px; padding: 13px 15px; min-width: 230px; max-width: 310px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.55); font-size: 12px; line-height: 1.5;
+}
+.atlas-popup:empty { display: none; }

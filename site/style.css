@@ -157,6 +157,7 @@ h1 em{font-style:normal;color:transparent;background:linear-gradient(92deg,#8ff7
 footer{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
 .fine{font-size:10.5px;line-height:1.55;color:var(--dim-2);margin:0 0 9px}
 .fine strong{color:var(--dim);font-weight:600}
+.fine a{color:var(--accent);text-decoration:none;border-bottom:1px dotted rgba(70,224,189,.4)}
 code{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
 
 /* ---------- map ---------- */

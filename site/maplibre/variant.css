@@ -1,0 +1,21 @@
+/* MapLibre tuning */
+.maplibregl-map { background: #050a0e; }
+.maplibregl-ctrl-group {
+  background: rgba(10,18,25,.82); border: 1px solid var(--line-2);
+  box-shadow: 0 6px 20px rgba(0,0,0,.4);
+}
+.maplibregl-ctrl-group button + button { border-top-color: rgba(255,255,255,.08); }
+.maplibregl-ctrl-icon { filter: invert(1) hue-rotate(180deg) opacity(.75); }
+.maplibregl-ctrl-attrib {
+  background: rgba(6,11,16,.72) !important; color: #5f7382 !important;
+  font-size: 9px; border-radius: 6px;
+}
+.maplibregl-ctrl-attrib a { color: #7f97a5 !important; }
+.maplibregl-popup-content {
+  background: #0d1820; color: var(--txt); border: 1px solid var(--line-2);
+  border-radius: 11px; padding: 13px 15px; min-width: 230px; max-width: 310px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.55); font-size: 12px; line-height: 1.5;
+}
+.maplibregl-popup-tip { border-top-color: #0d1820 !important; border-bottom-color: #0d1820 !important; }
+.maplibregl-popup-close-button { color: #7f97a5; font-size: 18px; padding: 2px 7px; }
+.maplibregl-popup-close-button:hover { background: rgba(255,255,255,.06); }

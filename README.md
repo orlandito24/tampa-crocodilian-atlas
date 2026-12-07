@@ -4,7 +4,13 @@ An evidence-based map of where American alligators — and the occasional Americ
 crocodile — have been reported around Tampa Bay, and where people have actually
 been attacked. Built to answer one question: **which waters should I stay out of?**
 
-**Live map:** https://orlandito24.github.io/tampa-crocodilian-atlas/
+**Live maps:** [Leaflet](https://orlandito24.github.io/tampa-crocodilian-atlas/) ·
+[OpenLayers](https://orlandito24.github.io/tampa-crocodilian-atlas/openlayers/) ·
+[MapLibre GL](https://orlandito24.github.io/tampa-crocodilian-atlas/maplibre/)
+
+**Releases:** every push to `main` builds three unsigned IPAs — Leaflet,
+OpenLayers and MapLibre GL — and publishes them as a GitHub Release
+(`build-<run>`).
 
 ![Tampa Bay crocodilian heat map](atlas-tampa-sightings.png)
 
@@ -19,7 +25,8 @@ been attacked. Built to answer one question: **which waters should I stay out of
 | `data/signals.json` | 29 warning signals: signs, advisories, removals and public reports |
 | `data/incidents.csv` | Flat export of the incident table |
 | `data/analysis.json` | Aggregates: counts by year/month, top places, top 1 km cells |
-| `scripts/` | Reproducible pipeline: fetch → analyse → build → render, plus UI tests |
+| `site/openlayers/`, `site/maplibre/` | Same atlas built on OpenLayers and MapLibre GL |
+| `scripts/` | Reproducible pipeline: fetch → analyse → build → variants → render, plus UI tests |
 | `research/notes.md` | Full findings, incident-by-incident detail, sources, caveats |
 
 ## Open the map
@@ -184,6 +191,22 @@ xcodebuild -project Atlas.xcodeproj -target Atlas -configuration Release \
 mkdir -p Payload && cp -R build/Release-iphoneos/Atlas.app Payload/
 zip -qry Atlas-unsigned.ipa Payload
 ```
+
+## Map engines
+
+The interface is shared; only the map engine changes. `scripts/build_variants.py`
+assembles the two experimental builds from the Leaflet app's sidebar/search code
+plus engine-specific map code, so all three stay in sync.
+
+- **Leaflet** (default) — canvas heat layer with the fade/follow workaround for
+  animated flights, Esri raster basemaps.
+- **OpenLayers** — native `ol.layer.Heatmap` (redraws every frame, so it travels
+  with the map), vector zones/points, overlay popups.
+- **MapLibre GL** — WebGL heatmap and vector layers. Esri tiles are loaded from
+  `services.arcgisonline.com` because the `server.` host redirects and MapLibre's
+  fetch path does not follow it; Sentinel-2 uses the WMTS KVP endpoint.
+
+They are experiments: the Leaflet build remains the reference implementation.
 
 ## Tests
 

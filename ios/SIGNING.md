@@ -11,7 +11,8 @@ realistic routes.
 Best for trying it on your own phone.
 
 1. Install **Sideloadly** (Windows/macOS) or **AltStore** (macOS/Windows).
-2. Connect the iPhone, drag `Atlas-unsigned.ipa` into the tool.
+2. Connect the iPhone and drag the IPA you want from the latest GitHub Release
+   (`Atlas-leaflet.ipa`, `Atlas-openlayers.ipa` or `Atlas-maplibre.ipa`) into the tool.
 3. Sign in with your Apple ID; the tool creates a free certificate and installs
    the app.
 4. On the phone: Settings → General → VPN & Device Management → trust the

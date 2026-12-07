@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.__bootErrors=[];addEventListener("error",function(e){__bootErrors.push((e.message||"error")+" @ "+(e.filename||"").split("/").pop()+":"+e.lineno);});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crocodilian Sighting Atlas — Tampa Bay (MapLibre GL)</title>
+<meta name="description" content="Fifteen years of alligator and crocodile sightings, mapped against documented attacks across Tampa Bay.">
+<link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="variant.css">
+</head>
+<body>
+
+<aside id="panel">
+
+  <div class="panel-head">
+    <div class="brand">
+      <span class="pulse"></span>
+      <h1>Crocodilian Atlas</h1>
+      <span class="sub">Tampa Bay · 2010–2026</span>
+    </div>
+
+    <div class="search" id="search">
+      <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="q" type="text" placeholder="Search a place, park or address" autocomplete="off" spellcheck="false" aria-label="Search a place">
+      <button id="clearQ" class="clear" title="Clear search" aria-label="Clear search">×</button>
+      <div id="results" class="results" role="listbox" hidden></div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Panel views">
+      <button class="tab on" data-view="explore" role="tab" aria-selected="true">Explore</button>
+      <button class="tab" data-view="metrics" role="tab" aria-selected="false">Metrics</button>
+    </nav>
+  </div>
+
+  <div class="panel-body">
+
+    <!-- ================= EXPLORE ================= -->
+    <section id="view-explore" class="view">
+      <div class="stats" id="stats"></div>
+
+      <section class="block">
+        <div class="block-head"><h2>Timeline</h2><span id="yearNote" class="note">all years</span></div>
+        <div class="chips" id="yearChips" role="group" aria-label="Filter by year"></div>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Layers</h2></div>
+        <div class="toggles">
+          <label class="switch"><input type="checkbox" checked data-layer="heat"><span class="track"></span><span class="label">Density heat</span></label>
+          <label class="switch"><input type="checkbox" checked data-layer="zones"><span class="track"></span><span class="label">Risk zones</span></label>
+          <label class="switch"><input type="checkbox" checked data-layer="incidents"><span class="track"></span><span class="label">Attacks</span></label>
+          <label class="switch"><input type="checkbox" checked data-layer="croc"><span class="track"></span><span class="label">Crocodiles</span></label>
+          <label class="switch"><input type="checkbox" checked data-layer="signals"><span class="track"></span><span class="label">Signs &amp; reports</span></label>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Density</h2><span class="note">sightings / km²</span></div>
+        <div class="legend">
+          <div class="ramp"></div>
+          <div class="ramp-labels"><span>sparse</span><span>dense</span></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Risk zones</h2><span class="note">0–100 score</span></div>
+        <ol id="zoneList" class="zones"></ol>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Signs &amp; reports</h2><span id="signalCount" class="note"></span></div>
+        <div class="sig-key">
+          <span><i class="sig-dot sign"></i>sign</span>
+          <span><i class="sig-dot advisory"></i>advisory</span>
+          <span><i class="sig-dot removal"></i>removed</span>
+          <span><i class="sig-dot social"></i>public report</span>
+        </div>
+        <ul id="signalList" class="incidents"></ul>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Incident log</h2><span id="incCount" class="note"></span></div>
+        <ul id="incidentList" class="incidents"></ul>
+      </section>
+    </section>
+
+    <!-- ================= METRICS ================= -->
+    <section id="view-metrics" class="view" hidden>
+      <div class="metric-cards" id="metricCards"></div>
+
+      <section class="block">
+        <div class="block-head"><h2>Sightings by year</h2><span class="note">click a bar to filter</span></div>
+        <div class="chart" id="yearChart"></div>
+        <p class="chart-note">Reporting effort grew sharply after 2018, so the rise is partly iNaturalist adoption, not more alligators.</p>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Attacks by year</h2><span class="note">2021–2026</span></div>
+        <div class="chart" id="attackChart"></div>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Outcomes</h2><span class="note">2021–2026</span></div>
+        <div class="donut-wrap">
+          <div class="donut" id="donut"><span id="donutTotal"></span></div>
+          <ul class="donut-legend" id="donutLegend"></ul>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Warning signals</h2><span class="note">non-bite records</span></div>
+        <div class="hbars" id="signalChart"></div>
+        <p class="chart-note">Signs, advisories, removals and public reports flag places where animals are established even when nothing happened.</p>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Attacks by county</h2><span class="note">2021–2026</span></div>
+        <div class="hbars" id="countyChart"></div>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Seasonality</h2><span class="note">attacks by month</span></div>
+        <div class="chart months" id="monthChart"></div>
+        <p class="chart-note">Attacks cluster in spring and summer — alligator mating and nesting season, when people are also in the water.</p>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Zone ranking</h2><span class="note">click to zoom</span></div>
+        <ol id="metricZones" class="zones"></ol>
+      </section>
+    </section>
+
+    <footer>
+      <p class="fine"><strong>Read this first.</strong> The heat layer shows where people have <em>reported</em> crocodilians — it is not a probability of attack. Attacks are rare and cluster around water where people swim, wade, fish or walk dogs. Use the two together.</p>
+<p class="fine"><strong>Map engine.</strong> MapLibre GL · <a href="../index.html">Leaflet</a> · <a href="../openlayers/">OpenLayers</a></p>
+      <p class="fine"><strong>Sources.</strong> iNaturalist research-grade observations (2010–2026, CC-licensed); FWC alligator bite records; FWC nuisance-alligator programme; local press for each incident. Full citations in <code>research/notes.md</code>.</p>
+      <p class="fine"><a href="privacy.html" style="color:var(--dim)">Privacy</a> · No accounts, no analytics. Basemap © Esri, HERE, Garmin, © OpenStreetMap contributors. Crocodile localities are approximate — iNaturalist obscures coordinates for this threatened species. Built <span id="built"></span>.</p>
+    </footer>
+
+  </div>
+</aside>
+
+<main id="map" aria-label="Interactive map of crocodilian sightings"></main>
+
+<div class="mapui">
+  <div class="mapui-row">
+    <div class="seg" role="group" aria-label="Base map">
+      <button data-base="dark" class="on">Dark</button>
+      <button data-base="sat" title="Esri World Imagery — county orthos, age varies">Satellite</button>
+      <button data-base="sentinel" title="Sentinel-2 cloudless 2025 · 10 m resolution">2025</button>
+    </div>
+    <button id="reset" class="ghost" title="Reset view">Reset view</button>
+  </div>
+  <div id="imageryDate" class="imagery-date" hidden></div>
+</div>
+
+<div id="yearBadge" class="year-badge">2010 — 2026</div>
+
+<script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

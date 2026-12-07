@@ -1,26 +1,51 @@
-name: Build unsigned IPA
+name: Release IPAs
 
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
-      - "ios/**"
       - "site/**"
+      - "ios/**"
       - ".github/workflows/ios.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
     runs-on: macos-15-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: leaflet
+            entry: ""
+            bundle: com.orlandito.tampacrocodilianatlas
+            product: Atlas
+            display: Crocodilian Atlas
+          - engine: openlayers
+            entry: openlayers
+            bundle: com.orlandito.tampacrocodilianatlas.ol
+            product: AtlasOL
+            display: Atlas OpenLayers
+          - engine: maplibre
+            entry: maplibre
+            bundle: com.orlandito.tampacrocodilianatlas.ml
+            product: AtlasML
+            display: Atlas MapLibre
     steps:
       - uses: actions/checkout@v4
 
-      - name: Copy web app into the bundle
+      - name: Assemble web bundle
         run: |
           rm -rf ios/Web
           cp -R site ios/Web
+          if [ -n "${{ matrix.entry }}" ]; then
+            printf '<!doctype html><meta charset="utf-8"><script>location.replace("%s/index.html");</script>' "${{ matrix.entry }}" > ios/Web/index.html
+          fi
+          plutil -replace CFBundleDisplayName -string "${{ matrix.display }}" ios/Atlas/Info.plist 2>/dev/null \
+            || plutil -insert CFBundleDisplayName -string "${{ matrix.display }}" ios/Atlas/Info.plist
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -39,19 +64,55 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            PRODUCT_BUNDLE_IDENTIFIER="${{ matrix.bundle }}" \
+            PRODUCT_NAME="${{ matrix.product }}" \
             build
 
       - name: Package unsigned IPA
         run: |
           cd ios
-          rm -rf Payload Atlas-unsigned.ipa
+          rm -rf Payload "Atlas-${{ matrix.engine }}.ipa"
           mkdir Payload
-          cp -R build/Release-iphoneos/Atlas.app Payload/
-          zip -qry Atlas-unsigned.ipa Payload
-          ls -lh Atlas-unsigned.ipa
+          cp -R "build/Release-iphoneos/${{ matrix.product }}.app" Payload/
+          zip -qry "Atlas-${{ matrix.engine }}.ipa" Payload
+          ls -lh "Atlas-${{ matrix.engine }}.ipa"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Atlas-unsigned-ipa
-          path: ios/Atlas-unsigned.ipa
+          name: ipa-${{ matrix.engine }}
+          path: ios/Atlas-${{ matrix.engine }}.ipa
           if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ipa-*
+          merge-multiple: true
+
+      - name: List builds
+        run: ls -lh *.ipa
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: "Atlas build ${{ github.run_number }} (${{ github.sha }})"
+          body: |
+            Automated unsigned IPA build of every map engine.
+
+            - **Leaflet** (default) — `Atlas-leaflet.ipa`
+            - **OpenLayers** — `Atlas-openlayers.ipa`
+            - **MapLibre GL** — `Atlas-maplibre.ipa`
+
+            Web versions:
+            - Leaflet: https://orlandito24.github.io/tampa-crocodilian-atlas/
+            - OpenLayers: https://orlandito24.github.io/tampa-crocodilian-atlas/openlayers/
+            - MapLibre GL: https://orlandito24.github.io/tampa-crocodilian-atlas/maplibre/
+
+            These are **unsigned** — sideload with AltStore, Sideloadly or Xcode.
+            See `ios/SIGNING.md`.
+          files: "*.ipa"
+          generate_release_notes: true
+          fail_on_unmatched_files: true
