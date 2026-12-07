@@ -370,6 +370,10 @@ code{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
   .year-badge{position:absolute;top:10px;left:10px;font-size:10px;padding:6px 9px}
   .ghost{display:none}
 }
+@supports (padding: max(0px)){
+  .mapui{top:max(14px, env(safe-area-inset-top))}
+  .year-badge{top:max(14px, env(safe-area-inset-top))}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }

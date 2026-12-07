@@ -3,3 +3,11 @@ __pycache__/
 .DS_Store
 data/tiles/
 *.log
+
+# iOS build artefacts
+ios/Web/
+ios/build/
+ios/Payload/
+ios/*.ipa
+ios/Atlas.xcodeproj/
+ios/dist/

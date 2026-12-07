@@ -1,0 +1,57 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - "site/**"
+      - ".github/workflows/ios.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy web app into the bundle
+        run: |
+          rm -rf ios/Web
+          cp -R site ios/Web
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: cd ios && xcodegen generate
+
+      - name: Build unsigned app
+        run: |
+          cd ios
+          xcodebuild \
+            -project Atlas.xcodeproj \
+            -target Atlas \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          cd ios
+          rm -rf Payload Atlas-unsigned.ipa
+          mkdir Payload
+          cp -R build/Release-iphoneos/Atlas.app Payload/
+          zip -qry Atlas-unsigned.ipa Payload
+          ls -lh Atlas-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Atlas-unsigned-ipa
+          path: ios/Atlas-unsigned.ipa
+          if-no-files-found: error
